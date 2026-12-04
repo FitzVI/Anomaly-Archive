@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anomaly Archives — Development Terminal</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      background: #101310;
+      color: #ebeee6;
+      --green: #abc5a5;
+      --amber: #dabb80;
+      --border: #414b40;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(1rem, 6vw, 5rem);
+      display: grid;
+      place-items: center;
+      background-image:
+        linear-gradient(#9bb6990a 1px, transparent 1px),
+        linear-gradient(90deg, #9bb6990a 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    main {
+      width: min(100%, 56rem);
+      background: #191e19;
+      border: 1px solid var(--border);
+      box-shadow: 0 1.5rem 5rem #0008;
+    }
+
+    main::before {
+      content: "";
+      display: block;
+      height: 6px;
+      background: repeating-linear-gradient(135deg, #a98b56 0 8px, #292d25 8px 16px);
+    }
+
+    header { padding: clamp(1.25rem, 5vw, 3.5rem); }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 5.5vw, 4.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.055em;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: 0.85rem;
+      color: var(--green);
+      font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+      letter-spacing: 0.02em;
+    }
+
+    p { line-height: 1.6; }
+
+    header p {
+      max-width: 55ch;
+      margin: 1.5rem 0 0;
+      color: #c2cbbd;
+    }
+
+    section {
+      padding: clamp(1.25rem, 5vw, 3.5rem);
+      border-top: 1px solid var(--border);
+      background: #121712;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      color: var(--green);
+      font-size: 1rem;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--amber);
+      border-radius: 2px;
+      background: #2d291e;
+      color: var(--amber);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover { background: #403522; }
+    button:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    button:disabled { cursor: default; opacity: 0.65; }
+
+    #runtime-status {
+      margin: 1rem 0 0;
+      color: var(--amber);
+    }
+
+    #runtime-status[data-confirmed] { color: var(--green); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Anomaly Archives <span>— Development Terminal</span></h1>
+      <p>Investigate unexplained transmissions and missing expeditions in a science-fiction archive.</p>
+    </header>
+    <section aria-labelledby="diagnostics-heading">
+      <h2 id="diagnostics-heading">Terminal diagnostics</h2>
+      <button id="runtime-check" type="button" disabled>Run JavaScript check</button>
+      <p id="runtime-status" role="status">Enable JavaScript to run the terminal check.</p>
+    </section>
+  </main>
+  <script>
+    const runtimeCheck = document.querySelector("#runtime-check");
+    const runtimeStatus = document.querySelector("#runtime-status");
+
+    runtimeCheck.addEventListener("click", () => {
+      runtimeStatus.textContent = "Status: JavaScript is executing.";
+      runtimeStatus.dataset.confirmed = "";
+    });
+
+    runtimeStatus.textContent = "Status: awaiting runtime check.";
+    runtimeCheck.disabled = false;
+  </script>
+</body>
+</html>
