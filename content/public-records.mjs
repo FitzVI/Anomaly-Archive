@@ -1,0 +1,2 @@
+export const records=[['Scientific advancement','Research and scientific services'],['Civil protection','Public safety and incident coordination'],['Infrastructure oversight','Facility and infrastructure administration'],['Historical preservation','Historical records and archival services']];
+export function findRecords(query){const q=query.trim().toLowerCase();return records.filter(r=>r.join(' ').toLowerCase().includes(q))}
