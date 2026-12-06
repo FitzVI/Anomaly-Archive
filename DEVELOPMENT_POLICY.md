@@ -1,0 +1,3 @@
+# Development policy
+
+Routine reads, reviews, development branches, implementation of approved features, bug fixes on development branches, and draft pull requests may proceed without separate owner approval. Obtain explicit owner approval before merging into main, publishing releases, deleting files or branches, changing permissions, or incurring costs. Never upload private universe lore, unreleased solutions, or credentials. Review and test changes before publishing; disclose outstanding tests and limitations. These are workflow rules, not technical access controls. GitHub authorization and repository protection remain separate.
