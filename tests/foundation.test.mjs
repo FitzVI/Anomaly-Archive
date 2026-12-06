@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {key,normalize,read,save,createCareer} from '../engine/storage.mjs';
+import {findRecords} from '../content/public-records.mjs';
+test('legacy saves migrate without losing notes',()=>assert.deepEqual(normalize({mode:'permanent',notes:'evidence'}),{mode:'permanent',notes:'evidence',schemaVersion:1}));
+test('invalid and future saves rejected',()=>{for(const x of [null,{}, {mode:'bad'},{mode:'corrective',schemaVersion:2}])assert.equal(normalize(x),null)});
+test('save and reload',()=>{const m=new Map();const storage=()=>({getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)});const c=createCareer('corrective');c.notes='test';assert.equal(save(storage,c),true);assert.deepEqual(read(storage),c);assert.ok(m.has(key))});
+test('unavailable storage',()=>{const s=()=>{throw Error('blocked')};assert.equal(read(s),null);assert.equal(save(s,createCareer('permanent')),false)});
+test('malformed save',()=>assert.equal(read(()=>({getItem:()=>'{'})),null));
+test('search ignores case and whitespace',()=>{assert.equal(findRecords(' INFRASTRUCTURE ').length,1);assert.equal(findRecords('').length,4);assert.equal(findRecords('missing').length,0)});
