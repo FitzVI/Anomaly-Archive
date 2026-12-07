@@ -1,0 +1,5 @@
+export function assignmentStatus(career){return !career.investigation?'available':career.investigation.reports.length?'completed':'active'}
+export function evaluate(c,r){const count=r.evidence.filter(id=>c.support.includes(id)).length;return {fact:r.conclusion===c.correct?'Correct':r.conclusion==='unknown'?'Inconclusive':'Requires review',evidence:r.conclusion===c.correct?(count===c.support.length?'Sufficient':count?'Partial':'Insufficient'):'Not sufficient to establish this conclusion',response:r.conclusion===c.correct?(count===c.support.length?'Your findings establish a credible explanation.':'Your determination requires stronger supporting records.'):'Review the available records before drawing a definitive conclusion.'}}
+export function unreadCount(career){return Math.max(0,(career.investigation?.reports.length||0)-(career.readReports||0))}
+
+export function resetTraining(career){if(career.investigation?.id!=='training-001')return false;delete career.investigation;delete career.readReports;return true}
