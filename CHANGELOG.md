@@ -1,6 +1,13 @@
 # Changelog
 
-## Prototype 007 (unreleased)
+## Prototype 008 (unreleased)
+- Shared official document and structured correspondence viewer in directory and evidence archive.
+- Added local photographic asset support with alt text, full-size link and missing-image fallback. No new photographic clue or asset added to training case.
+- Preserved original evidence IDs, facts and save format. Added document model and media path tests.
+- Browser verification pending.
+
+## Prototype 007
+- Owner confirmed playtest and approved directory.
 - Central Records Directory: explicit search, category filters, document preview and separate evidence collection.
 - Empty queries return no records; request-only evidence remains gated. Existing training story and saves unchanged.
 - Added directory regression tests. Future cases should use varied interconnected leads and consistent narrative records; no automatic clue suggestions.
