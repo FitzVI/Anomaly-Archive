@@ -1,7 +1,8 @@
 import {renderDocument} from './documents.mjs?v=008';
-import {evaluate} from '../engine/feedback.mjs?v=006';
+import {evaluate} from '../engine/feedback.mjs?v=010';
 import {stateFor,accept} from '../engine/career.mjs?v=009';
 import {newInvestigation,canEdit,discover,search,submit} from '../engine/investigation.mjs?v=006';
+import {accessible} from '../engine/progression.mjs?v=010';
 export function mountInvestigation(root,career,persist,refresh,c){
  const state=stateFor(career,c.id);root.replaceChildren();
  const el=(tag,txt,parent=root)=>{const n=document.createElement(tag);n.textContent=txt;parent.append(n);return n};
@@ -12,7 +13,7 @@ export function mountInvestigation(root,career,persist,refresh,c){
  const draw=()=>{body.replaceChildren();
  if(tab==='Briefing'){el('h4','Assignment briefing',body);el('p',c.briefing,body);if(c.guidance)el('p',c.guidance,body)}
  if(tab==='Evidence'){for(const e of c.evidence.filter(e=>state.discovered.includes(e.id))){const d=el('details','',body);d.className='record';el('summary',e.title,d);renderDocument(d,e)}}
- if(tab==='Requests'){for(const e of c.evidence.filter(e=>e.source==='request')){if(state.discovered.includes(e.id)){el('p',e.title+' — received',body);continue}if(!e.requires||state.discovered.includes(e.requires))button('Request '+e.title,()=>{discover(c,state,e.id,'request');persist();draw()},body)}el('p','Additional requests become available as relevant records are discovered.',body)}
+ if(tab==='Requests'){for(const e of c.evidence.filter(e=>e.source==='request'&&accessible(career,e))){if(state.discovered.includes(e.id)){el('p',e.title+' — received',body);continue}if(!e.requires||state.discovered.includes(e.requires))button('Request '+e.title,()=>{discover(c,state,e.id,'request');persist();draw()},body)}el('p','Additional requests become available as relevant records are discovered.',body)}
  if(tab==='Report'){
  for(const [i,r] of state.reports.entries()){const d=el('details','',body);d.className='record';d.open=i===state.reports.length-1;el('summary','Report '+(i+1),d);el('p','Conclusion: '+c.conclusions.find(x=>x.id===r.conclusion)?.label,d);const e=evaluate(c,r);el('p','Factual determination: '+e.fact+' · Supporting evidence: '+e.evidence,d);el('p','Evidence relevance: '+e.relevance,d);el('p',e.response,d);el('p','Recommended action: '+c.actions.find(x=>x.id===r.action)?.label,d);el('p',r.outcome,d)}
  if(!canEdit(state,career.mode)){el('p','Permanent mode: submitted report is final.',body);return}
