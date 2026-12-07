@@ -1,5 +1,5 @@
-import {trainingCase as c} from '../content/training-case.mjs';
-import {newInvestigation,canEdit,discover,search,submit} from '../engine/investigation.mjs';
+import {trainingCase as c} from '../content/training-case.mjs?v=004.1';
+import {newInvestigation,canEdit,discover,search,submit} from '../engine/investigation.mjs?v=004.1';
 export function mountInvestigation(root,career,persist,refresh){
  const state=career.investigation;root.replaceChildren();
  const el=(tag,txt,parent=root)=>{const n=document.createElement(tag);n.textContent=txt;parent.append(n);return n};
