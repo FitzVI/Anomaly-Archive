@@ -6,7 +6,7 @@ export function mountInvestigation(root,career,persist,refresh){
  const button=(txt,fn,parent=root)=>{const b=el('button',txt,parent);b.type='button';b.onclick=fn;return b};
  el('h3',c.title);el('p','Non-canon training simulation. Commercial case content is not included.');
  if(!state){el('p',c.briefing);button('Accept assignment',()=>{career.investigation=newInvestigation(c);persist();refresh()});return}
- let tab='Briefing';const nav=el('div','');nav.className='case-tabs';const body=el('div','');
+ let tab=state.reports.length?'Report':'Briefing';const nav=el('div','');nav.className='case-tabs';const body=el('div','');
  const draw=()=>{body.replaceChildren();
  if(tab==='Briefing'){el('h4','Assignment briefing',body);el('p',c.briefing,body);el('p','Supervisor: Search the logistics database using the shipment identifier before requesting additional records.',body)}
  if(tab==='Evidence'){for(const e of c.evidence.filter(e=>state.discovered.includes(e.id))){const d=el('details','',body);d.className='record';el('summary',e.title,d);el('p',e.body,d)}}
