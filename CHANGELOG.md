@@ -1,6 +1,7 @@
 # Changelog
 
 ## Prototype 005 (unreleased)
+- Added confirmed development-only training reset under Employee profile; preserves career mode and saved notes. Added reset regression test.
 - Added assignment lifecycle, supervisor evaluations, unread communications, report confirmation and clearer database guidance.
 - Fixed misleading factual/evidence feedback; existing reports are evaluated on display without rewriting saves.
 - Completed cases remain accessible in archives; supplementary reports do not increase completion count.
