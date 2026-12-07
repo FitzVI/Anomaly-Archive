@@ -1,9 +1,17 @@
 # Changelog
 
-## Prototype 003 (unreleased)
+## Prototype 004 (unreleased)
+- Separated About version and About game into two sections on the same page.
+- Added investigation engine, training assignment, evidence discovery, requests, saved report drafts and report history.
+- Added corrective supplementary reports and permanent report locking; evidence remains accessible.
+- Added archive access and completion tracking.
+- Fixed report evaluation visibility after submission and outdated About description.
+- Public training scenario is non-canon; narrative consequences are illustrative. Browser testing pending.
+
+## Prototype 003
 - Extracted interface CSS, application code, storage and public records into modules.
 - Added versioned career storage with legacy migration and storage failure handling.
-- Added automated storage and search tests and CI configuration; execution pending.
+- Added automated storage and search tests and CI configuration; six tests passed.
 - Updated About disclosure with owner-approved wording.
 - No investigation gameplay or payment system added.
 
