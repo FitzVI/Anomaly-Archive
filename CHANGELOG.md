@@ -1,6 +1,7 @@
 # Changelog
 
 ## Prototype 004 (unreleased)
+- Separated About version and About game into two sections on the same page.
 - Added investigation engine, training assignment, evidence discovery, requests, saved report drafts and report history.
 - Added corrective supplementary reports and permanent report locking; evidence remains accessible.
 - Added archive access and completion tracking.
