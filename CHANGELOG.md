@@ -1,9 +1,15 @@
 # Changelog
 
-## Prototype 004.1 (unreleased)
+## Prototype 005 (unreleased)
+- Added assignment lifecycle, supervisor evaluations, unread communications, report confirmation and clearer database guidance.
+- Fixed misleading factual/evidence feedback; existing reports are evaluated on display without rewriting saves.
+- Completed cases remain accessible in archives; supplementary reports do not increase completion count.
+- Browser verification pending.
+
+## Prototype 004.1
 - Player reported empty assignment workspace on 004. Suspected stale JavaScript; root cause not confirmed.
 - Versioned entry resources and investigation imports; added visible initialization fallback and error handling.
-- Existing saves unchanged. Browser verification pending.
+- Existing saves unchanged. Owner confirmed the assignment loaded and played through after deployment.
 
 ## Prototype 004
 - Separated About version and About game into two sections on the same page.
