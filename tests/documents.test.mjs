@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {documentModel,safeMediaPath} from '../engine/documents.mjs';import {trainingCase} from '../content/training-case.mjs';
+test('legacy records retain body and reference',()=>{const m=documentModel({id:'old',title:'Old',body:'Text'});assert.equal(m.format,'document');assert.equal(m.body,'Text');assert.equal(m.reference,'old')});
+test('email fields and original narrative preserved',()=>{const e=trainingCase.evidence.find(x=>x.id==='email-dispatch');const m=documentModel(e);assert.equal(m.format,'email');assert.ok(m.fields.some(([k,v])=>k==='From'&&v==='Depot A receiving desk'));assert.match(m.body,/not logged this shipment/)});
+test('photo paths restricted to local image assets',()=>{assert.ok(safeMediaPath('assets/photos/depot-1.webp'));for(const p of ['https://example.com/a.jpg','assets/../a.jpg','assets/a.svg','javascript:alert(1)',undefined])assert.equal(safeMediaPath(p),false)});

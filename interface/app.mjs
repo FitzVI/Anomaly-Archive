@@ -1,10 +1,10 @@
 
 'use strict';
 import {read,save,createCareer} from '../engine/storage.mjs';
-import {mountDirectory} from './directory.mjs?v=007';
-import {mountInvestigation} from './investigation.mjs?v=006';
+import {mountDirectory} from './directory.mjs?v=008';
+import {mountInvestigation} from './investigation.mjs?v=008';
 import {assignmentStatus,evaluate,unreadCount,resetTraining} from '../engine/feedback.mjs?v=006';
-import {trainingCase} from '../content/training-case.mjs?v=006';
+import {trainingCase} from '../content/training-case.mjs?v=008';
 const storage=()=>window.localStorage;
 const $=id=>document.getElementById(id);
 let career=null;
