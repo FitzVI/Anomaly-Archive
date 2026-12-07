@@ -1,6 +1,12 @@
 # Changelog
 
-## Prototype 008 (unreleased)
+## Prototype 009 (unreleased)
+- Independent investigation states, case registry, multi-case archives and unread counts.
+- Legacy single-case saves migrate on load and persist on next save. Existing notes and reports retained.
+- Directory metadata comes from case definitions. Added multi-case tests. Only training case is player-visible; browser verification pending.
+
+## Prototype 008
+- Owner approved playtest.
 - Shared official document and structured correspondence viewer in directory and evidence archive.
 - Added local photographic asset support with alt text, full-size link and missing-image fallback. No new photographic clue or asset added to training case.
 - Preserved original evidence IDs, facts and save format. Added document model and media path tests.
