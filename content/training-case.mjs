@@ -6,6 +6,7 @@ export const trainingCase={
  {id:'complaint',title:'Facility complaint',body:'Training depot reports that shipment SIM-42 has not arrived.',source:'initial'},
  {id:'manifest',title:'Cargo manifest',body:'SIM-42: twelve pump assemblies, destination Depot A.',source:'initial'},
  {id:'delivery',title:'Delivery confirmation',body:'SIM-42 marked delivered by automated scanner.',source:'initial'},
+ {id:'email-dispatch',title:'Email record — Dispatch correspondence',body:'From: Depot A receiving desk | To: Central dispatch | Subject: SIM-42 delivery query. Our receiving team has not logged this shipment. Please verify the destination against the dispatch register before we escalate the discrepancy.',source:'search',keywords:'SIM-42 email correspondence dispatch receiving depot A'},
  {id:'routing',title:'Routing record',body:'SIM-42 was assigned to Depot B after a routing entry error.',source:'search',keywords:'SIM-42 depot routing'},
  {id:'receipt',title:'Depot B receipt',body:'Depot B confirms receipt of twelve pump assemblies labeled SIM-42.',source:'request',requires:'routing'}
  ],
