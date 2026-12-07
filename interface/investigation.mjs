@@ -1,5 +1,6 @@
+import {renderDocument} from './documents.mjs?v=008';
 import {evaluate} from '../engine/feedback.mjs?v=006';
-import {trainingCase as c} from '../content/training-case.mjs?v=006';
+import {trainingCase as c} from '../content/training-case.mjs?v=008';
 import {newInvestigation,canEdit,discover,search,submit} from '../engine/investigation.mjs?v=006';
 export function mountInvestigation(root,career,persist,refresh){
  const state=career.investigation;root.replaceChildren();
@@ -10,7 +11,7 @@ export function mountInvestigation(root,career,persist,refresh){
  let tab=state.reports.length?'Report':'Briefing';const nav=el('div','');nav.className='case-tabs';const body=el('div','');
  const draw=()=>{body.replaceChildren();
  if(tab==='Briefing'){el('h4','Assignment briefing',body);el('p',c.briefing,body);el('p','Supervisor: Open Databases in the terminal navigation. Search for the shipment identifier found in your cargo manifest, then collect the matching record. Return here to review evidence and request additional records.',body)}
- if(tab==='Evidence'){for(const e of c.evidence.filter(e=>state.discovered.includes(e.id))){const d=el('details','',body);d.className='record';el('summary',e.title,d);el('p',e.body,d)}}
+ if(tab==='Evidence'){for(const e of c.evidence.filter(e=>state.discovered.includes(e.id))){const d=el('details','',body);d.className='record';el('summary',e.title,d);renderDocument(d,e)}}
  if(tab==='Requests'){for(const e of c.evidence.filter(e=>e.source==='request')){if(state.discovered.includes(e.id)){el('p',e.title+' — received',body);continue}if(!e.requires||state.discovered.includes(e.requires))button('Request '+e.title,()=>{discover(c,state,e.id,'request');persist();draw()},body)}el('p','Additional requests become available as relevant records are discovered.',body)}
  if(tab==='Report'){
  for(const [i,r] of state.reports.entries()){const d=el('details','',body);d.className='record';d.open=i===state.reports.length-1;el('summary','Report '+(i+1),d);el('p','Conclusion: '+c.conclusions.find(x=>x.id===r.conclusion)?.label,d);const e=evaluate(c,r);el('p','Factual determination: '+e.fact+' · Supporting evidence: '+e.evidence,d);el('p','Evidence relevance: '+e.relevance,d);el('p',e.response,d);el('p','Recommended action: '+c.actions.find(x=>x.id===r.action)?.label,d);el('p',r.outcome,d)}
