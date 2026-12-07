@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {buildDirectory,searchDirectory,categories} from '../engine/directory.mjs';import {records} from '../content/public-records.mjs';import {trainingCase} from '../content/training-case.mjs';import {newInvestigation} from '../engine/investigation.mjs';
+const d=buildDirectory(records,trainingCase,newInvestigation(trainingCase));
+test('blank queries never expose records even with category',()=>{for(const c of categories)assert.deepEqual(searchDirectory(d,'  ',c),[])});
+test('case insensitive partial search and category filtering',()=>{assert.equal(searchDirectory(d,'sim-42').length,2);assert.equal(searchDirectory(d,'SIM-42','Correspondence')[0].recordId,'email-dispatch');assert.equal(searchDirectory(d,'sim-42','Logistics')[0].recordId,'routing');assert.deepEqual(searchDirectory(d,'sim-42','Personnel'),[])});
+test('training records require accepted assignment and requested records stay gated',()=>{assert.equal(searchDirectory(buildDirectory(records,trainingCase,null),'SIM-42').length,0);assert.equal(searchDirectory(d,'receipt').length,0)});
+test('search does not collect evidence',()=>{const s=newInvestigation(trainingCase);searchDirectory(buildDirectory(records,trainingCase,s),'SIM-42');assert.equal(s.discovered.length,3)});

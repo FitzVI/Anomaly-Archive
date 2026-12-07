@@ -1,6 +1,13 @@
 # Changelog
 
-## Prototype 006 (unreleased)
+## Prototype 007 (unreleased)
+- Central Records Directory: explicit search, category filters, document preview and separate evidence collection.
+- Empty queries return no records; request-only evidence remains gated. Existing training story and saves unchanged.
+- Added directory regression tests. Future cases should use varied interconnected leads and consistent narrative records; no automatic clue suggestions.
+- Browser verification pending.
+
+## Prototype 006
+- Owner confirmed live deployment, improved report layout, correct evaluation and email discovery.
 - Refined report controls, evidence alignment, collapsible history and selected tab styling.
 - Separated evidence relevance from support for the selected conclusion; contextual records are not penalized in displayed evaluations.
 - Added searchable training email correspondence. Existing saves retained.
