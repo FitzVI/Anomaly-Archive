@@ -1,11 +1,12 @@
 import {renderDocument} from './documents.mjs?v=008';
-import {categories,searchDirectory,careerDirectory} from '../engine/directory.mjs?v=009';
+import {categories,searchDirectory,careerDirectory} from '../engine/directory.mjs?v=010';
 import {records} from '../content/public-records.mjs';
-import {cases} from '../content/cases.mjs?v=009';
+import {cases} from '../content/cases.mjs?v=010';
 import {stateFor} from '../engine/career.mjs?v=009';
 import {discover} from '../engine/investigation.mjs?v=006';
+import {levels,rank} from '../engine/progression.mjs?v=010';
 export function mountDirectory(root,career,persist){root.replaceChildren();const el=(tag,txt,parent=root)=>{const n=document.createElement(tag);n.textContent=txt;parent.append(n);return n};const button=(txt,parent,fn)=>{const b=el('button',txt,parent);b.type='button';b.onclick=fn;return b};let category='All records',selected=null,query='';const state=career.investigation;const directory=buildDirectory(records,trainingCase,state);
-el('div','ACCESS LEVEL: PUBLIC / CONNECTED').className='directory-meta';
+el('div','ACCESS LEVEL: '+levels[rank(career)].clearance.toUpperCase()+' / CONNECTED').className='directory-meta';
 const form=el('form','');form.className='directory-search';const label=el('label','Search records',form);label.htmlFor='directory-query';const input=el('input','',form);input.id='directory-query';input.type='search';input.placeholder='Names, identifiers, keywords…';const go=el('button','Search',form);go.type='submit';
 const filters=el('div','');filters.className='directory-filters';const status=el('p','');status.setAttribute('role','status');const results=el('div','');const viewer=el('section','');viewer.className='directory-viewer';viewer.hidden=true;
 function preview(){viewer.replaceChildren();viewer.hidden=!selected;if(!selected)return;const r=selected;const state=stateFor(career,r.caseId);button('Close record',viewer,()=>{selected=null;preview()});renderDocument(viewer,r);if(r.recordId){const b=button(state.discovered.includes(r.recordId)?'Added to evidence':'Collect as evidence',viewer,()=>{if(discover(cases.find(d=>d.id===r.caseId),state,r.recordId,'search'))persist();draw();preview()});b.disabled=state.discovered.includes(r.recordId)}}

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {rank,accessible,eligible,offer,acceptPromotion,visibleCases} from '../engine/progression.mjs';
+const cases=[{id:'a'},{id:'b'},{id:'c'},{id:'d',minClearance:1}];const career=()=>({investigations:{a:{reports:[{accurate:false}]},b:{reports:[{}]},c:{reports:[{}]}}});
+test('three distinct completed cases qualify regardless of accuracy',()=>{const c=career();assert.ok(eligible(c,cases));delete c.investigations.b;c.investigations.a.reports.push({});assert.equal(eligible(c,cases),false)});
+test('offer is voluntary, unique and retained after acceptance',()=>{const c=career();assert.equal(rank(c),0);assert.equal(offer(c,cases).length,1);assert.equal(offer(c,cases).length,1);assert.ok(acceptPromotion(c,cases));assert.equal(rank(c),1);assert.ok(c.promotions[0].accepted);assert.equal(acceptPromotion(c,cases),false);assert.equal(visibleCases(c,cases).length,4)});
+test('restricted records and assignments remain hidden until clearance',()=>{const c=career();assert.equal(accessible(c,cases[3]),false);assert.equal(visibleCases(c,cases).length,3);acceptPromotion(c,cases);assert.ok(accessible(c,cases[3]));assert.ok(accessible(c,cases[0]))});
+test('legacy career cannot accept unearned promotion',()=>{const c={};assert.equal(rank(c),0);assert.equal(acceptPromotion(c,cases),false)});

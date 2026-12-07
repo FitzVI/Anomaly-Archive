@@ -1,6 +1,13 @@
 # Changelog
 
-## Prototype 009 (unreleased)
+## Prototype 010 (unreleased)
+- Configurable promotion thresholds, supervisor reassignment offers, persistent acceptance history and clearance-filtered assignments and search records.
+- Three temporary non-canon test assignments and one restricted memorandum; no canonical story content.
+- Fixed training-specific evaluation text for new fixtures; disabled original training reset after promotion to preserve qualification history.
+- Browser verification pending. Clearance is gameplay gating, not security for public source files.
+
+## Prototype 009
+- Owner approved playtest.
 - Independent investigation states, case registry, multi-case archives and unread counts.
 - Legacy single-case saves migrate on load and persist on next save. Existing notes and reports retained.
 - Directory metadata comes from case definitions. Added multi-case tests. Only training case is player-visible; browser verification pending.
