@@ -1,6 +1,11 @@
 # Changelog
 
-## Prototype 004 (unreleased)
+## Prototype 004.1 (unreleased)
+- Player reported empty assignment workspace on 004. Suspected stale JavaScript; root cause not confirmed.
+- Versioned entry resources and investigation imports; added visible initialization fallback and error handling.
+- Existing saves unchanged. Browser verification pending.
+
+## Prototype 004
 - Separated About version and About game into two sections on the same page.
 - Added investigation engine, training assignment, evidence discovery, requests, saved report drafts and report history.
 - Added corrective supplementary reports and permanent report locking; evidence remains accessible.
