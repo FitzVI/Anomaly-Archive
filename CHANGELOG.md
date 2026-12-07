@@ -1,6 +1,12 @@
 # Changelog
 
-## Prototype 005 (unreleased)
+## Prototype 006 (unreleased)
+- Refined report controls, evidence alignment, collapsible history and selected tab styling.
+- Separated evidence relevance from support for the selected conclusion; contextual records are not penalized in displayed evaluations.
+- Added searchable training email correspondence. Existing saves retained.
+- Fixed search test order dependency, full-width tab styling and underlying contextual evidence scoring. Added regression tests. Narrative continuity review required for new records; canonical registry remains private and pending. Browser verification pending.
+
+## Prototype 005
 - Added confirmed development-only training reset under Employee profile; preserves career mode and saved notes. Added reset regression test.
 - Added assignment lifecycle, supervisor evaluations, unread communications, report confirmation and clearer database guidance.
 - Fixed misleading factual/evidence feedback; existing reports are evaluated on display without rewriting saves.
