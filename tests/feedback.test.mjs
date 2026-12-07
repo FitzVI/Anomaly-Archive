@@ -4,3 +4,5 @@ test('correct guess is not sufficient evidence',()=>{assert.equal(evaluate(c,{co
 test('legacy reports generate unread messages',()=>{const career={investigation:{reports:[{},{}]}};assert.equal(unreadCount(career),2);career.readReports=2;assert.equal(unreadCount(career),0)});
 
 test('training reset preserves career and notes and refuses other cases',()=>{const career={mode:'permanent',notes:'keep',schemaVersion:1,investigation:{id:'training-001',reports:[{}]},readReports:1};assert.equal(resetTraining(career),true);assert.deepEqual(career,{mode:'permanent',notes:'keep',schemaVersion:1});assert.equal(assignmentStatus(career),'available');assert.equal(unreadCount(career),0);career.investigation={id:'other'};assert.equal(resetTraining(career),false)});
+
+test('relevant evidence can contradict a conclusion without penalizing context',()=>{const wrong=evaluate(c,{conclusion:'theft',evidence:['routing','receipt']});assert.equal(wrong.evidence,'Contradicts selected conclusion');assert.equal(wrong.relevance,'Relevant records attached (2)');assert.equal(evaluate(c,{conclusion:'error',evidence:['manifest','email-dispatch','routing','receipt']}).evidence,'Sufficient')});
