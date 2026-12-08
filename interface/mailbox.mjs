@@ -1,4 +1,4 @@
-import {searchMail,readMail,moveMail} from '../engine/mailbox.mjs?v=011';
+import {searchMail,readMail,moveMail} from '../engine/mailbox.mjs?v=skeleton-1';
 import {renderDocument} from './documents.mjs?v=008';
 export function mountMailbox(root,c,persist,onPromotion){
  let folder='inbox',query='',selected=null;

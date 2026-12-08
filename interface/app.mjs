@@ -1,15 +1,16 @@
 
 'use strict';
+import {exportCareer,importCareer} from '../engine/portable-save.mjs?v=skeleton-1';
 import {read,save,createCareer} from '../engine/storage.mjs';
 import {mountDirectory} from './directory.mjs?v=010.1';
-import {mountInvestigation} from './investigation.mjs?v=010.1';
-import {evaluate} from '../engine/feedback.mjs?v=010';
+import {mountInvestigation} from './investigation.mjs?v=skeleton-1';
+import {evaluate} from '../engine/feedback.mjs?v=skeleton-1';
 import {migrateCareer,stateFor,activeCaseId,statusFor,completedCount,unread,resetCase} from '../engine/career.mjs?v=010.1';
-import {cases} from '../content/cases.mjs?v=010';
+import {cases} from '../content/cases.mjs?v=skeleton-1';
 import {levels,rank,visibleCases,offer,acceptPromotion} from '../engine/progression.mjs?v=010';
 import {advance,timestamp,initClock} from '../engine/clock.mjs?v=011';
-import {syncMail,unreadMail,resetCaseMail} from '../engine/mailbox.mjs?v=011';
-import {mountMailbox} from './mailbox.mjs?v=011';
+import {syncMail,unreadMail,resetCaseMail} from '../engine/mailbox.mjs?v=skeleton-1';
+import {mountMailbox} from './mailbox.mjs?v=skeleton-1';
 let lastTick=null;
 function tick(){const now=performance.now();if(career&&!$('terminal').hidden&&!document.hidden){if(lastTick!==null)advance(career,Math.min(now-lastTick,2000));lastTick=now;$('terminal-clock').textContent=timestamp(career)}else lastTick=null}
 setInterval(tick,1000);
@@ -19,10 +20,10 @@ window.addEventListener('pagehide',()=>{if(career)save(storage,career)});
 const storage=()=>window.localStorage;
 const $=id=>document.getElementById(id);
 let career=null;
-function show(id){for(const name of ['home','setup','terminal','info'])$(name).hidden=name!==id;const heading=$(id).querySelector('h1,h2');heading.tabIndex=-1;heading.focus();$('resume').disabled=!career;$('status').textContent=''}
+function show(id){for(const name of ['home','setup','terminal','info'])$(name).hidden=name!==id;const heading=$(id).querySelector('h1,h2');heading.tabIndex=-1;heading.focus();$('resume').disabled=!career;$('export-career').disabled=!career;$('status').textContent=''}
 function updateProfile(){const l=levels[rank(career)];$('terminal-heading').textContent=l.name;$('terminal-clearance').textContent='CLEARANCE / '+l.clearance.toUpperCase();$('terminal-position').textContent='EMPLOYEE / '+l.name.toUpperCase();$('profile-department').textContent=l.name;$('profile-clearance').textContent=l.clearance}
 function enter(){initClock(career);syncMail(career,cases);lastTick=null;updateProfile();show('terminal');tick();panel('overview');updateUnread();$('notes').value=typeof career.notes==='string'?career.notes:'';$('notes-status').textContent='';$('career-mode').textContent='Consequence mode: '+(career.mode==='permanent'?'Permanent':'Corrective')}
-career=read(storage);if(career)migrateCareer(career);$('resume').disabled=!career;
+career=read(storage);if(career)migrateCareer(career);$('resume').disabled=!career;$('export-career').disabled=!career;
 $('new').onclick=()=>{if(career&&!confirm('Replace the existing prototype career?'))return;show('setup')};
 $('resume').onclick=()=>{if(career)enter()};
 $('about').onclick=()=>show('info');
@@ -35,3 +36,20 @@ function refreshCase(){try{const root=$('case-root'),archive=$('archive-root');r
 function messages(){syncMail(career,cases);mountMailbox($('report-messages'),career,persist,()=>{if(!acceptPromotion(career,cases))return false;updateProfile();return true});updateUnread()}
 function panel(name){document.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==name);document.querySelectorAll('[data-panel]').forEach(b=>{if(b.dataset.panel===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(name==='database')mountDirectory($('directory-root'),career,persist);if(name==='communications')messages();if(['assignments','archives','profile'].includes(name))refreshCase()}document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>panel(b.dataset.panel));$('save-notes').onclick=()=>{career.notes=$('notes').value;if(save(storage,career)){$('notes-status').textContent='Notes saved on this device.'}else{$('notes-status').textContent='Storage unavailable. Notes retained for this session only.'}};
 $('reset-training').onclick=()=>{if(!confirm('Reset training investigation? All training evidence, reports and evaluations will be removed. Your career mode and notebook will be preserved.'))return;if(rank(career)===0&&resetCase(career,'training-001')){resetCaseMail(career,'training-001');persist();$('directory-root').replaceChildren();refreshCase();messages();panel('assignments')}};
+
+$('export-career').onclick=()=>{
+ if(!career)return;
+ const url=URL.createObjectURL(new Blob([exportCareer(career)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='anomaly-archives-career.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+$('import-career').onclick=()=>$('career-file').click();
+$('career-file').onchange=async()=>{
+ const input=$('career-file'),file=input.files[0];input.value='';if(!file)return;
+ try{
+  if(file.size>2_000_000)throw Error('Save is too large.');
+  const next=importCareer(await file.text());
+  if(career&&!confirm('Replace this device’s current career? Export it first if you want to keep it.'))return;
+  if(!save(storage,next))throw Error('Local storage unavailable; current career was not replaced.');
+  career=next;selectedArchive=null;show('home');$('status').textContent='Career imported. Select Continue.';
+ }catch(error){$('status').textContent='Import failed: '+error.message}
+};

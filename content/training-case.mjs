@@ -13,5 +13,10 @@ export const trainingCase={
  ],
  conclusions:[{id:'error',label:'Routing error'},{id:'theft',label:'Theft'},{id:'unknown',label:'Insufficient evidence'}],
  actions:[{id:'recover',label:'Arrange cargo recovery',outcome:'A recovery request has been issued.'},{id:'refer',label:'Refer for further investigation',outcome:'The matter has been referred for review.'},{id:'close',label:'Close without further action',outcome:'No recovery action has been initiated.'}],
+ evaluation:{contradictions:{theft:['routing','receipt']},responses:{
+ sufficient:'Your documentation establishes the routing discrepancy and confirms receipt.',
+ contradictory:'The attached records point toward a routing discrepancy rather than substantiating theft. Reconsider your determination.',
+ unsupported:'The attached records do not establish theft. Review the shipment documentation before drawing a definitive conclusion.'
+ }},
  correct:'error',support:['routing','receipt']
 };

@@ -1,5 +1,5 @@
 import {timestamp} from './clock.mjs';
-import {evaluate} from './feedback.mjs';
+import {evaluate} from './feedback.mjs?v=skeleton-1';
 import {offer,levels,visibleCases,eligible} from './progression.mjs';
 export function mailbox(c){if(!Array.isArray(c.mailbox))c.mailbox=[];return c.mailbox}
 export function deliver(c,m){const box=mailbox(c);const existing=box.find(x=>x.id===m.id);if(existing)return existing;const item={...m,received:timestamp(c),read:!!m.read,folder:'inbox'};box.push(item);return item}
