@@ -5,7 +5,8 @@
 - Fictional clock advances during visible terminal use at 60x; saves with career. Legacy correspondence receives migration-time timestamps because historical receipt times were not stored.
 - Report attachments and non-canon training follow-up correspondence. No live AI, new canon, deadlines or reply system.
 - Fixed bulk read-on-open behavior; training reset removes related mailbox records. Existing reports and promotion history retained.
-- Browser verification pending.
+- Fixed a duplicate terminal clock label that appeared with no time value.
+- Playtested in desktop Chromium and Chromium with iPhone 13 emulation. Verified all four Corrective investigations, Permanent report locking, correspondence, the terminal clock, and 010.1 save migration.
 
 ## Prototype 010.1 (owner playtest approved)
 - Fixed the Central Records Directory initialization left pointing at the old single-case workspace. Career-aware search preserves clearance, evidence prerequisites and explicit collection.
