@@ -1,5 +1,11 @@
 # Changelog
 
+## Prototype 010.1 (unreleased)
+- Fixed the Central Records Directory initialization left pointing at the old single-case workspace. Career-aware search preserves clearance, evidence prerequisites and explicit collection.
+- Allow only one active investigation. Hide other assignments until its first report; completed cases and supplementary reports stay accessible. Existing unfinished cases resume in saved order without losing drafts, evidence, reports, notes or promotion history.
+- Versioned the changed browser modules to avoid serving mismatched cached code. No story content or save-format change.
+- Added regression coverage for assignment locking, legacy multi-case saves and directory access.
+
 ## Prototype 010 (unreleased)
 - Configurable promotion thresholds, supervisor reassignment offers, persistent acceptance history and clearance-filtered assignments and search records.
 - Three temporary non-canon test assignments and one restricted memorandum; no canonical story content.

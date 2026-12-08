@@ -1,6 +1,10 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {buildDirectory,searchDirectory,categories} from '../engine/directory.mjs';import {records} from '../content/public-records.mjs';import {trainingCase} from '../content/training-case.mjs';import {newInvestigation} from '../engine/investigation.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {buildDirectory,careerDirectory,searchDirectory,categories} from '../engine/directory.mjs';import {records} from '../content/public-records.mjs';import {trainingCase} from '../content/training-case.mjs';import {newInvestigation} from '../engine/investigation.mjs';
 const d=buildDirectory(records,trainingCase,newInvestigation(trainingCase));
 test('blank queries never expose records even with category',()=>{for(const c of categories)assert.deepEqual(searchDirectory(d,'  ',c),[])});
 test('case insensitive partial search and category filtering',()=>{assert.equal(searchDirectory(d,'sim-42').length,2);assert.equal(searchDirectory(d,'SIM-42','Correspondence')[0].recordId,'email-dispatch');assert.equal(searchDirectory(d,'sim-42','Logistics')[0].recordId,'routing');assert.deepEqual(searchDirectory(d,'sim-42','Personnel'),[])});
 test('training records require accepted assignment and requested records stay gated',()=>{assert.equal(searchDirectory(buildDirectory(records,trainingCase,null),'SIM-42').length,0);assert.equal(searchDirectory(d,'receipt').length,0)});
 test('search does not collect evidence',()=>{const s=newInvestigation(trainingCase);searchDirectory(buildDirectory(records,trainingCase,s),'SIM-42');assert.equal(s.discovered.length,3)});
+
+import {cases} from '../content/cases.mjs';
+import {migrateCareer,accept} from '../engine/career.mjs';
+test('career directory filters clearance and pauses records from queued cases',()=>{const c=migrateCareer({mode:'corrective'});const [a,b]=cases;const lookup=q=>searchDirectory(careerDirectory(records,cases,c),q);assert.equal(lookup('sim-42').length,0);accept(c,a);assert.equal(lookup('sim-42').length,2);assert.equal(lookup('restricted memorandum').length,0);c.clearanceLevel=1;assert.equal(lookup('restricted memorandum').length,1);c.investigations[b.id]=newInvestigation(b);assert.equal(lookup('sim-73').length,0);c.investigations[a.id].reports.push({});assert.equal(lookup('sim-73').length,1)});
