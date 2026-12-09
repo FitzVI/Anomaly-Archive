@@ -26,3 +26,8 @@ test('arbitrary case evaluation has no theft or training ID dependency',()=>{
  assert.equal(evaluate(c,{conclusion:'yes',evidence:['a','a','unknown']}).relevance,'Relevant records attached (1)');
  assert.equal(evaluate(c,{conclusion:'uncertain',evidence:['b']}).fact,'Inconclusive');
 });
+
+test('unavailable investigation cannot block an imported career',()=>{
+ const s=newInvestigation(cases[0]);s.id='unavailable-case';
+ for(const career of [{mode:'corrective',investigation:s},{mode:'corrective',investigations:{[s.id]:s}}])assert.throws(()=>importCareer(JSON.stringify(career)),/unavailable/);
+});
