@@ -1,13 +1,13 @@
 # Changelog
 
-## Functional skeleton 1 (draft)
+## Prototype 011.1
 - Added shared report evaluation and portable JSON save export, import, and legacy migration.
 - Reject imported investigations outside career clearance and incompatible evidence or report data before replacing the current save.
 - Preserve Prototype 011 fixture feedback, honor a configured zero-evidence threshold, and prevent the terminal clock from overflowing on an imported boundary timestamp.
 - Apply the 2 MB limit consistently in UTF-8 bytes. Show an explanation when an export would exceed it.
 - Verified the investigation loop, save and progression flows in desktop Chromium and iPhone 13 Chromium emulation.
 
-## Prototype 011 (unreleased)
+## Prototype 011
 - Persistent email inbox, archive, recoverable trash, search, individual read state and priority reassignment notices.
 - Fictional clock advances during visible terminal use at 60x; saves with career. Legacy correspondence receives migration-time timestamps because historical receipt times were not stored.
 - Report attachments and non-canon training follow-up correspondence. No live AI, new canon, deadlines or reply system.
