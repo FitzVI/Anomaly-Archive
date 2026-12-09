@@ -1,4 +1,4 @@
-import {planets} from '../content/solar-system.mjs?v=solar-map';
+import {planets} from '../content/solar-system.mjs?v=kestrel-map';
 
 const chart = document.querySelector('#orbital-chart');
 const index = document.querySelector('#planet-index');
@@ -39,6 +39,7 @@ for(const planet of planets){
   const radians=planet.bearing*Math.PI/180;
   const marker=planetButton(planet,'planet-marker');
   marker.setAttribute('aria-label','View '+planet.name);
+  marker.classList.toggle('ringed-planet',Boolean(planet.rings));
   marker.style.setProperty('--planet-x',50+planet.radius*Math.cos(radians)+'%');
   marker.style.setProperty('--planet-y',50+planet.radius*Math.sin(radians)+'%');
   marker.style.setProperty('--planet-size',planet.size+'px');
@@ -49,4 +50,4 @@ for(const planet of planets){
   index.append(entry);
 }
 
-selectPlanet(planets.find(planet=>planet.name==='Earth'));
+selectPlanet(planets.find(planet=>planet.featured));
