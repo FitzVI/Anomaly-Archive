@@ -1,16 +1,16 @@
 
 'use strict';
-import {exportCareer,importCareer,maxSaveBytes} from '../engine/portable-save.mjs?v=skeleton-2';
+import {exportCareer,importCareer,maxSaveBytes} from '../engine/portable-save.mjs?v=mission-02';
 import {read,save,createCareer} from '../engine/storage.mjs';
-import {mountDirectory} from './directory.mjs?v=skeleton-2';
-import {mountInvestigation} from './investigation.mjs?v=skeleton-2';
-import {evaluate} from '../engine/feedback.mjs?v=skeleton-2';
-import {migrateCareer,stateFor,activeCaseId,statusFor,completedCount,unread,resetCase} from '../engine/career.mjs?v=010.1';
-import {cases} from '../content/cases.mjs?v=skeleton-2';
-import {levels,rank,visibleCases,offer,acceptPromotion} from '../engine/progression.mjs?v=010';
+import {mountDirectory} from './directory.mjs?v=mission-02';
+import {mountInvestigation} from './investigation.mjs?v=mission-02';
+import {discover} from '../engine/investigation.mjs?v=mission-02';
+import {migrateCareer,stateFor,activeCaseId,statusFor,completedCount,unread,resetCase} from '../engine/career.mjs?v=mission-02';
+import {cases} from '../content/cases.mjs?v=mission-02';
+import {levels,rank,visibleCases,offer,acceptPromotion} from '../engine/progression.mjs?v=mission-02';
 import {advance,timestamp,initClock} from '../engine/clock.mjs?v=skeleton-2';
-import {syncMail,unreadMail,resetCaseMail} from '../engine/mailbox.mjs?v=skeleton-2';
-import {mountMailbox} from './mailbox.mjs?v=skeleton-2';
+import {syncMail,unreadMail,resetCaseMail} from '../engine/mailbox.mjs?v=mission-02';
+import {mountMailbox} from './mailbox.mjs?v=mission-02';
 let lastTick=null;
 function tick(){const now=performance.now();if(career&&!$('terminal').hidden&&!document.hidden){if(lastTick!==null)advance(career,Math.min(now-lastTick,2000));lastTick=now;$('terminal-clock').textContent=timestamp(career)}else lastTick=null}
 setInterval(tick,1000);
@@ -32,8 +32,14 @@ $('start').onclick=()=>{const next=migrateCareer(createCareer(document.querySele
 function persist(){tick();syncMail(career,cases);updateUnread();if(!save(storage,career))$('status').textContent='Storage unavailable. Changes retained for this session only.'}
 function updateUnread(){const n=unreadMail(career);document.querySelector('[data-panel="communications"]').textContent='Communications'+(n?' ('+n+')':'')}
 let selectedArchive=null;
-function refreshCase(){try{const root=$('case-root'),archive=$('archive-root');root.replaceChildren();archive.replaceChildren();$('archive-case').replaceChildren();$('reset-training').disabled=rank(career)>0||!stateFor(career,'training-001');const open=d=>{selectedArchive=d.id;panel('archives')};const active=activeCaseId(career);if(active){const note=document.createElement('p');note.textContent='Other assignments unlock after you submit the active investigation report.';root.append(note)}for(const [key,label] of [['available','Available assignments'],['active','Active investigation'],['completed','Completed investigations']]){if(key==='available'&&active)continue;const section=document.createElement('div');section.className='record';const h=document.createElement('h4');h.textContent=label;section.append(h);const matches=visibleCases(career,cases).filter(d=>statusFor(career,d.id)===key);if(!matches.length){const p=document.createElement('p');p.textContent='None';section.append(p)}for(const d of matches){if(key==='completed'){const b=document.createElement('button');b.textContent=d.title+' — review in archives';b.onclick=()=>open(d);section.append(b)}else{const holder=document.createElement('div');section.append(holder);mountInvestigation(holder,career,persist,()=>{if(statusFor(career,d.id)==='completed')open(d);else refreshCase()},d)}}root.append(section)}const done=visibleCases(career,cases).filter(d=>statusFor(career,d.id)==='completed');$('completed-count').textContent=completedCount(career,cases);for(const d of done){const b=document.createElement('button');b.textContent=d.title+' — open record';b.onclick=()=>open(d);archive.append(b)}if(!done.length)archive.textContent='No completed investigations.';const selected=done.find(d=>d.id===selectedArchive)||done[0];if(selected&&document.querySelector('[data-panel="archives"]').getAttribute('aria-current')==='page')mountInvestigation($('archive-case'),career,persist,refreshCase,selected);updateUnread()}catch(error){$('case-root').textContent='Assignment workspace failed to initialize: '+error.message}}
-function messages(){syncMail(career,cases);mountMailbox($('report-messages'),career,persist,()=>{if(!acceptPromotion(career,cases))return false;updateProfile();return true});updateUnread()}
+function refreshCase(){try{const root=$('case-root'),archive=$('archive-root');root.replaceChildren();archive.replaceChildren();$('archive-case').replaceChildren();$('reset-training').disabled=rank(career)>0||!stateFor(career,'training-001');const open=d=>{selectedArchive=d.id;panel('archives')};const active=activeCaseId(career);if(active){const note=document.createElement('p');note.textContent='Other assignments unlock after you submit the active investigation report.';root.append(note)}for(const [key,label] of [['available','Available assignments'],['active','Active investigation'],['completed','Completed investigations']]){if(key==='available'&&active)continue;const section=document.createElement('div');section.className='record';const h=document.createElement('h4');h.textContent=label;section.append(h);const matches=visibleCases(career,cases).filter(d=>statusFor(career,d.id)===key);if(key==='available')matches.sort((a,b)=>Number(Boolean(b.prerequisite))-Number(Boolean(a.prerequisite)));if(!matches.length){const p=document.createElement('p');p.textContent='None';section.append(p)}for(const d of matches){if(key==='completed'){const b=document.createElement('button');b.textContent=d.title+' — review in archives';b.onclick=()=>open(d);section.append(b)}else{const holder=document.createElement('div');section.append(holder);mountInvestigation(holder,career,persist,()=>{if(statusFor(career,d.id)==='completed')open(d);else refreshCase()},d)}}root.append(section)}const done=visibleCases(career,cases).filter(d=>statusFor(career,d.id)==='completed');$('completed-count').textContent=completedCount(career,cases);for(const d of done){const b=document.createElement('button');b.textContent=d.title+' — open record';b.onclick=()=>open(d);archive.append(b)}if(!done.length)archive.textContent='No completed investigations.';const selected=done.find(d=>d.id===selectedArchive)||done[0];if(selected&&document.querySelector('[data-panel="archives"]').getAttribute('aria-current')==='page')mountInvestigation($('archive-case'),career,persist,refreshCase,selected);updateUnread()}catch(error){$('case-root').textContent='Assignment workspace failed to initialize: '+error.message}}
+function messages(){syncMail(career,cases);mountMailbox($('report-messages'),career,persist,()=>{if(!acceptPromotion(career,cases))return false;updateProfile();return true},(caseId,recordId)=>{
+ const definition=visibleCases(career,cases).find(item=>item.id===caseId);
+ const state=stateFor(career,caseId);
+ if(!definition||!state||statusFor(career,caseId)==='queued'||!discover(definition,state,recordId,'mail'))return false;
+ persist();
+ return true;
+ });updateUnread()}
 function panel(name){document.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==name);document.querySelectorAll('[data-panel]').forEach(b=>{if(b.dataset.panel===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});if(name==='database')mountDirectory($('directory-root'),career,persist);if(name==='communications')messages();if(['assignments','archives','profile'].includes(name))refreshCase()}document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>panel(b.dataset.panel));$('save-notes').onclick=()=>{career.notes=$('notes').value;if(save(storage,career)){$('notes-status').textContent='Notes saved on this device.'}else{$('notes-status').textContent='Storage unavailable. Notes retained for this session only.'}};
 $('reset-training').onclick=()=>{if(!confirm('Reset training investigation? All training evidence, reports and evaluations will be removed. Your career mode and notebook will be preserved.'))return;if(rank(career)===0&&resetCase(career,'training-001')){resetCaseMail(career,'training-001');persist();$('directory-root').replaceChildren();refreshCase();messages();panel('assignments')}};
 

@@ -1,8 +1,8 @@
 import {normalize} from './storage.mjs';
-import {migrateCareer} from './career.mjs';
-import {accessible} from './progression.mjs';
+import {migrateCareer} from './career.mjs?v=mission-02';
+import {accessible} from './progression.mjs?v=mission-02';
 import {maxClock} from './clock.mjs?v=skeleton-2';
-import {cases} from '../content/cases.mjs?v=skeleton-2';
+import {cases} from '../content/cases.mjs?v=mission-02';
 export const maxSaveBytes=2_000_000;
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const strings=x=>Array.isArray(x)&&x.every(v=>typeof v==='string');

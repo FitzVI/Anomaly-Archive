@@ -1,5 +1,8 @@
 # Changelog
 
+## Prototype 011 — The Replacement Unit
+- Added Intro Mission 02, The Replacement Unit, after the first investigation. Includes evidence attachments, alternate request prerequisites, and case-specific report guidance. Existing rank requirements and saved investigations are retained.
+
 ## Functional skeleton 1 (draft)
 - Added shared report evaluation and portable JSON save export, import, and legacy migration.
 - Reject imported investigations outside career clearance and incompatible evidence or report data before replacing the current save.
