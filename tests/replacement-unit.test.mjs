@@ -5,7 +5,7 @@ import {replacementUnit as mission} from '../content/replacement-unit.mjs';
 import {accept,resetCase} from '../engine/career.mjs';
 import {discover,submit} from '../engine/investigation.mjs';
 import {evaluate} from '../engine/feedback.mjs';
-import {mailAttachments,syncMail} from '../engine/mailbox.mjs';
+import {mailAttachments,moveMail,readMail,syncMail} from '../engine/mailbox.mjs';
 import {visibleCases,eligible} from '../engine/progression.mjs';
 import {exportCareer,importCareer} from '../engine/portable-save.mjs';
 
@@ -80,4 +80,20 @@ test('previously delivered mail resolves both photographic records without chang
  assert.ok(discover(mission,state,still.id,'mail'));
  assert.equal(evaluate(mission,{conclusion:'replacement',action:'hold',evidence:[still.id,'worksheet']}).evidence,'Partial');
  assert.ok(importCareer(exportCareer(c)).investigations[mission.id].discovered.includes(still.id));
+});
+
+test('previously delivered reopening mail gets revised copy and retains its history',()=>{
+ const c=career();
+ finishFirst(c);
+ accept(c,mission);
+ const id=mission.id+':reopening-request';
+ syncMail(c,cases);
+ const original=readMail(c,id);
+ moveMail(c,id,'archive');
+ original.body='Previously delivered reopening request.';
+ const saved=importCareer(exportCareer(c));
+ const updated=syncMail(saved,cases).filter(message=>message.id===id);
+ assert.deepEqual(updated,[{...original,body:mission.openingMail[0].body}]);
+ assert.equal(updated[0].folder,'archive');
+ assert.equal(updated[0].read,true);
 });

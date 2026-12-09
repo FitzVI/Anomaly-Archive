@@ -1,5 +1,8 @@
 # Changelog
 
+## Mission 02 briefing clarity (draft)
+- Clarified where to find the reopening packet and described the attached nameplate photo without revealing the swap. Existing reopening messages show the revised wording.
+
 ## The Replacement Unit (draft)
 - Added the technician’s nameplate photo and a collectible Bay E2 CCTV still to the existing Mission 02 correspondence. Older careers can open both images from their original messages.
 

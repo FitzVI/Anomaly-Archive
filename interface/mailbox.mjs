@@ -1,4 +1,4 @@
-import {searchMail,readMail,moveMail,mailAttachments} from '../engine/mailbox.mjs?v=mission-02-photos';
+import {searchMail,readMail,moveMail,mailAttachments} from '../engine/mailbox.mjs?v=mission-02-story';
 import {renderDocument} from './documents.mjs?v=008';
 export function mountMailbox(root,c,persist,onPromotion,collectAttachment,caseForMail){
  let folder='inbox',query='',selected=null;

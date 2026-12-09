@@ -32,17 +32,22 @@ function reportEvaluation(career,definition,report,index,id){
 }
 
 export function syncMail(career,cases){
- const delivered=new Set(mailbox(career).map(message=>message.id));
+ const delivered=new Map(mailbox(career).map(message=>[message.id,message]));
  const send=message=>{
   if(delivered.has(message.id))return;
-  appendMail(career,message);
-  delivered.add(message.id);
+  delivered.set(message.id,appendMail(career,message));
  };
  send({id:'welcome',from:'Employee Services',subject:'Welcome to IMDH',body:'Welcome to Public Operations. Familiarize yourself with the employee network before your first assignment.'});
  for(const definition of visibleCases(career,cases)){
   const state=career.investigations?.[definition.id];
   if(!state)continue;
-  for(const message of definition.openingMail||[])send({...message,id:definition.id+':'+message.id,caseId:definition.id});
+  for(const message of definition.openingMail||[]){
+   const id=definition.id+':'+message.id;
+   const saved=delivered.get(id);
+   // Keep the player's delivery and folder state when case briefing copy is updated.
+   if(saved)saved.body=message.body;
+   else send({...message,id,caseId:definition.id});
+  }
   for(const [recordId,message] of Object.entries(definition.requestMail||{})){
    if(state.discovered.includes(recordId))send({...message,id:definition.id+':request:'+recordId,caseId:definition.id});
   }
