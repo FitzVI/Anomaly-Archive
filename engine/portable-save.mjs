@@ -1,4 +1,4 @@
-import {normalize} from './storage.mjs';
+import {normalize} from './storage.mjs?v=maintenance-1';
 import {migrateCareer} from './career.mjs?v=mission-02';
 import {accessible} from './progression.mjs?v=mission-02';
 import {maxClock} from './clock.mjs?v=skeleton-2';

@@ -16,3 +16,19 @@ test('an imported clock at the Date limit continues to render safely',()=>{
  assert.equal(c.clock,8.64e15);
  assert.match(timestamp(c),/^\+275760\.09\.13 00:00:00$/);
 });
+
+test('sync does not re-evaluate reports with existing mail',()=>{
+ const d=cases[0];
+ const report={conclusion:d.correct,action:'recover',evidence:d.support,outcome:'Saved outcome'};
+ const c={investigations:{[d.id]:{reports:[report]}},readByCase:{}};
+ syncMail(c,cases);
+ const id=d.id+':report:0';
+ readMail(c,id);
+ moveMail(c,id,'archive');
+ Object.defineProperty(report,'evidence',{get(){throw Error('already evaluated')}});
+ syncMail(c,cases);
+ const message=c.mailbox.find(item=>item.id===id);
+ assert.equal(message.read,true);
+ assert.equal(message.folder,'archive');
+ assert.equal(c.mailbox.filter(item=>item.id===id).length,1);
+});

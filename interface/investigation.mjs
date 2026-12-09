@@ -1,7 +1,7 @@
 import {renderDocument} from './documents.mjs?v=008';
-import {evaluate} from '../engine/feedback.mjs?v=mission-02';
+import {evaluate} from '../engine/feedback.mjs?v=maintenance-1';
 import {stateFor,statusFor,accept} from '../engine/career.mjs?v=mission-02';
-import {newInvestigation,canEdit,discover,search,submit,prerequisitesMet} from '../engine/investigation.mjs?v=mission-02';
+import {canEdit,discover,submit,prerequisitesMet} from '../engine/investigation.mjs?v=mission-02';
 import {accessible} from '../engine/progression.mjs?v=mission-02';
 export function mountInvestigation(root,career,persist,refresh,c){
  const state=stateFor(career,c.id);root.replaceChildren();if(!accessible(career,c)||statusFor(career,c.id)==='queued')return;
@@ -26,7 +26,22 @@ export function mountInvestigation(root,career,persist,refresh,c){
  for(const e of c.evidence.filter(e=>state.discovered.includes(e.id))){const l=el('label','',body);l.className='evidence-choice';const input=el('input','',l);input.type='checkbox';input.checked=draft.evidence.includes(e.id);l.append(document.createTextNode(' '+e.title));input.onchange=()=>{draft.evidence=input.checked?[...new Set([...draft.evidence,e.id])]:draft.evidence.filter(id=>id!==e.id);persist()}}
  if(prompts){el('h4','3. Recommend what happens next',body);el('p',prompts.action,body)}
  field(prompts?'Reopening recommendation':'Recommended action',c.actions,'action');const msg=el('p','',body);msg.setAttribute('role','status');
- const submitButton=button(state.reports.length?'Submit supplementary report':'Submit official report',()=>{if(!draft.conclusion||!draft.action){msg.textContent=prompts?'Choose a finding and a reopening recommendation.':'Choose a conclusion and recommended action.';return}if(!confirm('Submit this report? '+(career.mode==='permanent'?'This decision is final.':'Your original report will remain in the archive.')))return;if(submit(c,state,career.mode,draft)){persist();refresh();alert('Report received. Your evaluation is available in Communications and the investigation archive. Investigation completion recorded.')}},body);submitButton.className='report-submit';
+ const submitButton=button(state.reports.length?'Submit supplementary report':'Submit official report',async()=>{
+  if(!draft.conclusion||!draft.action){
+   msg.textContent=prompts?'Choose a finding and a reopening recommendation.':'Choose a conclusion and recommended action.';
+   return;
+  }
+  if(!confirm('Submit this report? '+(career.mode==='permanent'?'This decision is final.':'Your original report will remain in the archive.')))return;
+  if(!submit(c,state,career.mode,draft))return;
+  submitButton.disabled=true;
+  const saved=await persist();
+  if(!root.isConnected||root.closest('[hidden]'))return;
+  refresh();
+  alert(saved==='saved'
+   ?'Report received. Your evaluation is available in Communications and the investigation archive. Investigation completion recorded.'
+   :'Report recorded in this tab. Export your career to keep this report.');
+ },body);
+ submitButton.className='report-submit';
  }};
  for(const t of ['Briefing','Evidence','Requests','Report']){const b=button(t,()=>{tab=t;for(const n of nav.children)n.setAttribute('aria-pressed',String(n.textContent===tab));draw()},nav);b.setAttribute('aria-pressed',String(t===tab))}draw();
 }
