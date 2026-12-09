@@ -176,8 +176,11 @@ function messages(){
 function panel(name){
  for(const view of document.querySelectorAll('[data-view]'))view.hidden=view.dataset.view!==name;
  for(const button of document.querySelectorAll('[data-panel]')){
-  if(button.dataset.panel===name)button.setAttribute('aria-current','page');
-  else button.removeAttribute('aria-current');
+  if(button.dataset.panel===name){
+   button.setAttribute('aria-current','page');
+   const label=button.dataset.panel==='communications'?'Communications':button.textContent;
+   $('terminal-command-label').textContent='Commands · '+label;
+  }else button.removeAttribute('aria-current');
  }
  if(name==='database')mountDirectory($('directory-root'),career,persist);
  if(name==='communications')messages();
@@ -221,6 +224,7 @@ for(const button of document.querySelectorAll('[data-back]')){
    await saveCurrentCareer();
   }
   lastTick=null;
+  closeCommands();
   show('home');
  };
 }
@@ -238,7 +242,26 @@ $('start').onclick=async()=>{
  $('save-status').textContent=result==='unavailable'?'Local storage unavailable. Career will not persist after closing this page.':'';
 };
 
-for(const button of document.querySelectorAll('[data-panel]'))button.onclick=()=>panel(button.dataset.panel);
+const commands=$('terminal-commands');
+commands.onclick=()=>{
+ commands.setAttribute('aria-expanded',String(commands.getAttribute('aria-expanded')!=='true'));
+};
+
+function closeCommands(restoreFocus=false){
+ if(commands.getAttribute('aria-expanded')!=='true')return;
+ commands.setAttribute('aria-expanded','false');
+ if(restoreFocus&&commands.getClientRects().length)commands.focus({preventScroll:true});
+}
+
+$('terminal-nav').addEventListener('keydown',event=>{
+ if(event.key==='Escape')closeCommands(true);
+});
+for(const button of document.querySelectorAll('[data-panel]')){
+ button.onclick=()=>{
+  panel(button.dataset.panel);
+  closeCommands(true);
+ };
+}
 $('save-notes').onclick=async()=>{
  career.notes=$('notes').value;
  const result=await saveCurrentCareer();

@@ -71,9 +71,10 @@ body:has(#terminal:not([hidden])) .plate { display: none; }
   min-height: 440px;
 }
 
-.desk > nav {
+.terminal-navigation > nav {
   display: flex;
   flex-direction: column;
+  min-height: 100%;
   padding: 9px;
   background: var(--console-rail);
   border-right: 1px solid var(--console-line);
@@ -81,7 +82,7 @@ body:has(#terminal:not([hidden])) .plate { display: none; }
 
 .desk button { width: 100%; }
 
-.desk > nav button {
+.terminal-navigation > nav button {
   min-height: 44px;
   border: 0;
   border-left: 2px solid transparent;
@@ -90,13 +91,13 @@ body:has(#terminal:not([hidden])) .plate { display: none; }
   overflow-wrap: anywhere;
 }
 
-.desk > nav button[aria-current="page"] {
+.terminal-navigation > nav button[aria-current="page"] {
   border-left-color: var(--accent);
   color: var(--accent);
   background: #253435;
 }
 
-.desk > nav button[data-back] {
+.terminal-navigation > nav button[data-back] {
   margin-top: auto;
   color: var(--muted);
 }
@@ -154,13 +155,13 @@ body:has(#terminal:not([hidden])) .plate { display: none; }
 
 @media (max-width: 720px) {
   .desk { grid-template-columns: minmax(0, 1fr); }
-  .desk > nav {
+  .terminal-navigation > nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border-right: 0;
     border-bottom: 1px solid var(--console-line);
   }
-  .desk > nav button[data-back] { margin-top: 0; }
+  .terminal-navigation > nav button[data-back] { margin-top: 0; }
 }
 
 body:has(#terminal:not([hidden])) main {
@@ -200,3 +201,44 @@ body:has(#terminal:not([hidden])) main {
 @media (max-width: 520px) {
   .workspace .report-field { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+.terminal-commands { display: none; }
+
+@media (max-width: 600px) {
+  .terminal-navigation {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    background: var(--console-rail);
+  }
+
+  .terminal-commands {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    border-bottom: 1px solid var(--console-line);
+    padding: 8px 14px;
+    font: 13px/1.35 var(--console-mono);
+    color: var(--accent);
+  }
+
+  .terminal-command-caret {
+    width: 7px;
+    height: 7px;
+    margin-inline-end: 3px;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+  }
+
+  .terminal-commands[aria-expanded="true"] .terminal-command-caret {
+    transform: rotate(225deg);
+  }
+
+  .terminal-commands[aria-expanded="false"] + nav { display: none; }
+}
+
+#terminal-command-label { color: inherit; }
