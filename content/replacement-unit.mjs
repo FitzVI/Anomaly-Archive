@@ -57,6 +57,7 @@ export const replacementUnit = {
   openingMail: [
     {
       id: 'reopening-request', from: 'Station Operations', subject: 'East Concourse reopening request',
+      notice: 'New message from Station Operations',
       body: 'The equipment serial in the technician’s photo differs from the one in our reopening packet. We suspect a clerical error. The west concourse remains open. Can we reopen the east concourse on the test result cited in the packet?',
       attachment: photo
     },
@@ -68,6 +69,7 @@ export const replacementUnit = {
   requestMail: {
     'swap-handoff': {
       from: 'Station Maintenance', subject: 'Response — East Concourse swap',
+      notice: 'Station Maintenance replied to your request',
       body: 'Here is the maintenance handoff you requested. I’ve included a still from the bay camera. The testing desk supplied the queue entry for the replacement unit.',
       attachment: retest
     }

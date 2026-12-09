@@ -86,6 +86,19 @@ export function mailAttachments(message,definition){
  return [record,...related];
 }
 
+export function caseMailNotices(career,definition){
+ const notices=new Map();
+ for(const message of definition.openingMail||[]){
+  if(message.notice)notices.set(definition.id+':'+message.id,message.notice);
+ }
+ for(const [recordId,message] of Object.entries(definition.requestMail||{})){
+  if(message.notice)notices.set(definition.id+':request:'+recordId,message.notice);
+ }
+ if(!notices.size)return [];
+ return mailbox(career).filter(message=>message.folder==='inbox'&&!message.read&&notices.has(message.id))
+  .map(message=>({id:message.id,text:notices.get(message.id)}));
+}
+
 export function unreadMail(career){
  return mailbox(career).filter(message=>message.folder==='inbox'&&!message.read).length;
 }

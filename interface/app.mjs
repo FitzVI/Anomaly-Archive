@@ -1,14 +1,14 @@
-import {exportCareer,importCareer,maxSaveBytes} from '../engine/portable-save.mjs?v=mission-03';
+import {exportCareer,importCareer,maxSaveBytes} from '../engine/portable-save.mjs?v=mission-mail';
 import {createCareer,createSaveSession,key} from '../engine/storage.mjs?v=maintenance-1';
-import {mountDirectory} from './directory.mjs?v=mission-03';
-import {mountInvestigation} from './investigation.mjs?v=mission-03';
+import {mountDirectory} from './directory.mjs?v=mission-mail';
+import {mountInvestigation} from './investigation.mjs?v=mission-mail';
 import {discover} from '../engine/investigation.mjs?v=mission-02';
 import {migrateCareer,stateFor,activeCaseId,availableAssignments,statusFor,completedCount,resetCase} from '../engine/career.mjs?v=assignment-count';
-import {cases} from '../content/cases.mjs?v=mission-03';
+import {cases} from '../content/cases.mjs?v=mission-mail';
 import {levels,rank,visibleCases,acceptPromotion} from '../engine/progression.mjs?v=mission-02';
 import {advance,timestamp,initClock} from '../engine/clock.mjs?v=skeleton-2';
-import {syncMail,unreadMail,resetCaseMail} from '../engine/mailbox.mjs?v=mission-02-story';
-import {mountMailbox} from './mailbox.mjs?v=mission-03';
+import {syncMail,unreadMail,resetCaseMail} from '../engine/mailbox.mjs?v=mission-mail';
+import {mountMailbox} from './mailbox.mjs?v=mission-mail';
 
 const $ = id => document.getElementById(id);
 const saveSession = createSaveSession(
@@ -95,6 +95,10 @@ function updateNavigationCounts(){
  }
 }
 
+function openMail(messageId){
+ panel('communications',messageId);
+}
+
 function openArchive(caseId){
  selectedArchive=caseId;
  panel('archives');
@@ -141,7 +145,7 @@ function renderAssignments(){
    mountInvestigation(holder,career,persist,()=>{
     if(statusFor(career,definition.id)==='completed')openArchive(definition.id);
     else renderAssignments();
-   },definition);
+   },definition,openMail);
   }
   root.append(section);
  }
@@ -159,10 +163,10 @@ function renderArchive(){
  }
  for(const definition of completed)archiveButton(list,definition,' — open record');
  const selected=completed.find(definition=>definition.id===selectedArchive)||completed[0];
- mountInvestigation(record,career,persist,renderArchive,selected);
+ mountInvestigation(record,career,persist,renderArchive,selected,openMail);
 }
 
-function messages(){
+function messages(messageId){
  syncMail(career,cases);
  mountMailbox($('report-messages'),career,persist,()=>{
   if(!acceptPromotion(career,cases))return false;
@@ -174,18 +178,18 @@ function messages(){
   if(!definition||!state||statusFor(career,caseId)==='queued'||!discover(definition,state,recordId,'mail'))return false;
   persist();
   return true;
- },caseId=>visibleCases(career,cases).find(item=>item.id===caseId));
+ },caseId=>visibleCases(career,cases).find(item=>item.id===caseId),messageId);
  updateNavigationCounts();
 }
 
-function panel(name){
+function panel(name,messageId){
  for(const view of document.querySelectorAll('[data-view]'))view.hidden=view.dataset.view!==name;
  for(const button of document.querySelectorAll('[data-panel]')){
   if(button.dataset.panel===name)button.setAttribute('aria-current','page');
   else button.removeAttribute('aria-current');
  }
  if(name==='database')mountDirectory($('directory-root'),career,persist);
- if(name==='communications')messages();
+ if(name==='communications')messages(messageId);
  if(name==='profile')updateProfile();
  if(name==='assignments'){
   try{renderAssignments()}catch(error){$('case-root').textContent='Assignment workspace failed to initialize: '+error.message}

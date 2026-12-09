@@ -5,7 +5,7 @@ import {replacementUnit as mission} from '../content/replacement-unit.mjs';
 import {accept,resetCase} from '../engine/career.mjs';
 import {discover,submit} from '../engine/investigation.mjs';
 import {evaluate} from '../engine/feedback.mjs';
-import {mailAttachments,moveMail,readMail,syncMail} from '../engine/mailbox.mjs';
+import {caseMailNotices,mailAttachments,moveMail,readMail,syncMail} from '../engine/mailbox.mjs';
 import {visibleCases,eligible} from '../engine/progression.mjs';
 import {exportCareer,importCareer} from '../engine/portable-save.mjs';
 
@@ -96,4 +96,23 @@ test('previously delivered reopening mail gets revised copy and retains its hist
  assert.deepEqual(updated,[{...original,body:mission.openingMail[0].body}]);
  assert.equal(updated[0].folder,'archive');
  assert.equal(updated[0].read,true);
+});
+
+test('key unread case messages surface in the investigation, including existing saves',()=>{
+ const c=career();
+ finishFirst(c);
+ const state=accept(c,mission);
+ syncMail(c,cases);
+ const opening=mission.id+':reopening-request';
+ const reply=mission.id+':request:swap-handoff';
+ assert.deepEqual(caseMailNotices(c,mission).map(item=>item.id),[opening]);
+ readMail(c,opening);
+ assert.deepEqual(caseMailNotices(c,mission),[]);
+ discover(mission,state,'installation-photo','mail');
+ discover(mission,state,'swap-handoff','request');
+ syncMail(c,cases);
+ const restored=importCareer(exportCareer(c));
+ assert.deepEqual(caseMailNotices(restored,mission).map(item=>item.id),[reply]);
+ moveMail(restored,reply,'archive');
+ assert.deepEqual(caseMailNotices(restored,mission),[]);
 });

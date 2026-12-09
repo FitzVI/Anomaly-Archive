@@ -1,5 +1,7 @@
 # Changelog
 
+- Show Mission 02 case mail notices with a button to open the relevant message.
+
 - Show the number of assignments currently available in the terminal navigation.
 
 ## The Second Swipe

@@ -1,7 +1,13 @@
-import {searchMail,readMail,moveMail,mailAttachments} from '../engine/mailbox.mjs?v=mission-02-story';
+import {searchMail,readMail,moveMail,mailAttachments} from '../engine/mailbox.mjs?v=mission-mail';
 import {renderDocument} from './documents.mjs?v=mission-03';
-export function mountMailbox(root,c,persist,onPromotion,collectAttachment,caseForMail){
+export function mountMailbox(root,c,persist,onPromotion,collectAttachment,caseForMail,openId){
  let folder='inbox',query='',selected=null;
+ const target=openId&&c.mailbox.find(message=>message.id===openId&&message.folder==='inbox');
+ if(target){
+  selected=target.id;
+  readMail(c,selected);
+  persist();
+ }
  const el=(tag,text,parent)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n};
  const button=(label,parent,fn)=>{const b=el('button',label,parent);b.type='button';b.onclick=fn;return b};
  function draw(){root.replaceChildren();const nav=el('div','',root);nav.className='mail-tools';
@@ -32,4 +38,9 @@ export function mountMailbox(root,c,persist,onPromotion,collectAttachment,caseFo
  }
  search.oninput=()=>{query=search.value;selected=null;results()};results()
  }draw()
+ if(target){
+  const heading=root.querySelector('.mail-message h4');
+  heading.tabIndex=-1;
+  heading.focus();
+ }
 }
