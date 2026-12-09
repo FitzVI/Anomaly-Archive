@@ -1,4 +1,4 @@
-import {renderDocument} from './documents.mjs?v=008';
+import {renderDocument} from './documents.mjs?v=mission-03';
 import {evaluate} from '../engine/feedback.mjs?v=maintenance-1';
 import {stateFor,statusFor,accept} from '../engine/career.mjs?v=mission-02';
 import {canEdit,discover,submit,prerequisitesMet} from '../engine/investigation.mjs?v=mission-02';
@@ -25,10 +25,11 @@ export function mountInvestigation(root,career,persist,refresh,c){
  if(prompts)el('p',prompts.evidence,body);
  for(const e of c.evidence.filter(e=>state.discovered.includes(e.id))){const l=el('label','',body);l.className='evidence-choice';const input=el('input','',l);input.type='checkbox';input.checked=draft.evidence.includes(e.id);l.append(document.createTextNode(' '+e.title));input.onchange=()=>{draft.evidence=input.checked?[...new Set([...draft.evidence,e.id])]:draft.evidence.filter(id=>id!==e.id);persist()}}
  if(prompts){el('h4','3. Recommend what happens next',body);el('p',prompts.action,body)}
- field(prompts?'Reopening recommendation':'Recommended action',c.actions,'action');const msg=el('p','',body);msg.setAttribute('role','status');
+ const actionLabel=prompts?.actionLabel||(prompts?'Reopening recommendation':'Recommended action');
+ field(actionLabel,c.actions,'action');const msg=el('p','',body);msg.setAttribute('role','status');
  const submitButton=button(state.reports.length?'Submit supplementary report':'Submit official report',async()=>{
   if(!draft.conclusion||!draft.action){
-   msg.textContent=prompts?'Choose a finding and a reopening recommendation.':'Choose a conclusion and recommended action.';
+   msg.textContent='Choose a '+(prompts?'finding':'conclusion')+' and a '+actionLabel.toLowerCase()+'.';
    return;
   }
   if(!confirm('Submit this report? '+(career.mode==='permanent'?'This decision is final.':'Your original report will remain in the archive.')))return;

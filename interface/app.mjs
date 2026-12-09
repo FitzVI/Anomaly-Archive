@@ -1,14 +1,14 @@
-import {exportCareer,importCareer,maxSaveBytes} from '../engine/portable-save.mjs?v=mission-02-story';
+import {exportCareer,importCareer,maxSaveBytes} from '../engine/portable-save.mjs?v=mission-03';
 import {createCareer,createSaveSession,key} from '../engine/storage.mjs?v=maintenance-1';
-import {mountDirectory} from './directory.mjs?v=mission-02-story';
-import {mountInvestigation} from './investigation.mjs?v=maintenance-1';
+import {mountDirectory} from './directory.mjs?v=mission-03';
+import {mountInvestigation} from './investigation.mjs?v=mission-03';
 import {discover} from '../engine/investigation.mjs?v=mission-02';
 import {migrateCareer,stateFor,activeCaseId,statusFor,completedCount,resetCase} from '../engine/career.mjs?v=mission-02';
-import {cases} from '../content/cases.mjs?v=mission-02-story';
+import {cases} from '../content/cases.mjs?v=mission-03';
 import {levels,rank,visibleCases,acceptPromotion} from '../engine/progression.mjs?v=mission-02';
 import {advance,timestamp,initClock} from '../engine/clock.mjs?v=skeleton-2';
 import {syncMail,unreadMail,resetCaseMail} from '../engine/mailbox.mjs?v=mission-02-story';
-import {mountMailbox} from './mailbox.mjs?v=mission-02-story';
+import {mountMailbox} from './mailbox.mjs?v=mission-03';
 
 const $ = id => document.getElementById(id);
 const saveSession = createSaveSession(

@@ -97,3 +97,30 @@
 .patch-entry ul { margin: 0; padding-left: 20px; }
 .patch-entry li { margin-block: 8px; line-height: 1.55; color: var(--muted); }
 .patch-entry strong { color: var(--paper); }
+
+.document-sheet video {
+ display: block;
+ width: 100%;
+ background: var(--ink);
+}
+.document-route {
+ display: grid;
+ grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+ align-items: center;
+ gap: .4rem;
+ text-align: center;
+ margin-block: 1rem;
+}
+.document-route strong {
+ border: 1px solid var(--line);
+ padding: .65rem .3rem;
+ overflow-wrap: anywhere;
+}
+.document-route span {
+ color: var(--accent);
+ font: .8rem monospace;
+}
+.document-route span::before {
+ content: '↔';
+ display: block;
+}
