@@ -176,11 +176,8 @@ function messages(){
 function panel(name){
  for(const view of document.querySelectorAll('[data-view]'))view.hidden=view.dataset.view!==name;
  for(const button of document.querySelectorAll('[data-panel]')){
-  if(button.dataset.panel===name){
-   button.setAttribute('aria-current','page');
-   const label=button.dataset.panel==='communications'?'Communications':button.textContent;
-   $('terminal-command-label').textContent='Commands · '+label;
-  }else button.removeAttribute('aria-current');
+  if(button.dataset.panel===name)button.setAttribute('aria-current','page');
+  else button.removeAttribute('aria-current');
  }
  if(name==='database')mountDirectory($('directory-root'),career,persist);
  if(name==='communications')messages();

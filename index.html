@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Anomaly Archives</title>
-<link rel="stylesheet" href="./interface/styles.css?v=terminal-interface"><link rel="stylesheet" href="./interface/solar-system.css?v=kestrel-map"><link rel="stylesheet" href="./interface/terminal.css?v=terminal-drawer"></head><body><main>
-<header><div class="brand"><svg class="mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M7 26L20 7l13 19H7zM20 7v26M7 26l26 0"/></svg><span>ANOMALY ARCHIVES<br>INTERACTIVE FICTION</span></div><span>PROTOTYPE / 011</span></header>
+<link rel="stylesheet" href="./interface/styles.css?v=terminal-interface"><link rel="stylesheet" href="./interface/solar-system.css?v=kestrel-map"><link rel="stylesheet" href="./interface/terminal.css?v=corner-menu"></head><body><main>
+<header id="app-header"><div class="brand"><svg class="mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M7 26L20 7l13 19H7zM20 7v26M7 26l26 0"/></svg><span>ANOMALY ARCHIVES<br>INTERACTIVE FICTION</span></div><span id="prototype-label">PROTOTYPE / 011</span>
+  <button class="terminal-commands" id="terminal-commands" type="button" aria-label="Terminal menu" aria-expanded="false" aria-controls="terminal-drawer" aria-haspopup="dialog">
+    <span class="terminal-menu-icon" aria-hidden="true"></span>
+  </button>
+</header>
 <div class="layout"><div>
 <section id="home"><div class="eyebrow">A RECORD OF THE UNEXPLAINED</div><h1>Anomaly<br>Archives</h1><p>Every record tells a story. Not every story tells the truth.</p><nav class="menu" aria-label="Main menu"><button id="new" type="button">New career <span>01 →</span></button><button id="resume" type="button" disabled>Continue <span>02 →</span></button><button id="export-career" type="button" disabled>Export career save</button><button id="import-career" type="button">Import career save</button><input id="career-file" type="file" accept=".json,application/json" hidden><button id="about" type="button">About this prototype <span>03 →</span></button><a class="menu-link" href="./patch-notes.html">Patch notes</a></nav></section>
 <section id="setup" hidden><div class="eyebrow">CAREER CONFIGURATION</div><h2>Begin a career</h2><p>Choose how submitted decisions are handled. Investigations and evidence are identical in both modes.</p><fieldset><legend>Consequence mode</legend><label><input type="radio" name="mode" value="corrective" checked> Corrective — supplementary reports may address past decisions.</label><label><input type="radio" name="mode" value="permanent"> Permanent — submitted decisions remain final.</label></fieldset><div class="menu"><button id="start">Create career <span>→</span></button><button data-back>Back</button></div></section>
@@ -17,9 +21,6 @@
   <span id="career-mode"></span>
 </div><div class="desk">
 <div class="terminal-navigation" id="terminal-navigation">
-  <button class="terminal-commands" id="terminal-commands" type="button" aria-expanded="false" aria-controls="terminal-drawer" aria-haspopup="dialog">
-    <span class="terminal-menu-icon" aria-hidden="true"></span><span id="terminal-command-label">Commands</span>
-  </button>
   <dialog class="terminal-drawer" id="terminal-drawer" aria-label="Terminal commands">
     <button type="button" id="close-terminal-drawer">Close menu</button>
   </dialog>
@@ -42,4 +43,4 @@
   </div>
 </section></div>
 <footer><span>ANOMALY ARCHIVES — DEVELOPMENT BUILD</span><span>LOCAL CAREER STORAGE</span></footer></main>
-<script type="module" src="./interface/app.mjs?v=terminal-drawer"></script><script type="module" src="./interface/solar-system.mjs?v=kestrel-map"></script></body></html>
+<script type="module" src="./interface/app.mjs?v=corner-menu"></script><script type="module" src="./interface/solar-system.mjs?v=kestrel-map"></script></body></html>

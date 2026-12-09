@@ -206,21 +206,25 @@ body:has(#terminal:not([hidden])) main {
 .terminal-commands { display: none; }
 
 @media (max-width: 600px) {
-  .terminal-navigation {
+  .terminal-navigation { display: contents; }
+
+  body:has(#terminal:not([hidden])) #app-header {
     position: sticky;
     z-index: 2;
     top: 0;
-    background: var(--console-rail);
+    background: var(--ink);
   }
 
-  .terminal-commands {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  body:has(#terminal:not([hidden])) #prototype-label { display: none; }
+
+  body:has(#terminal:not([hidden])) .terminal-commands {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
     min-height: 44px;
-    border-bottom: 1px solid var(--console-line);
-    padding: 8px 14px;
-    font: 13px/1.35 var(--console-mono);
+    border: 0;
+    padding: 0;
     color: var(--accent);
   }
 
@@ -267,5 +271,3 @@ body:has(#terminal:not([hidden])) main {
     color: var(--accent);
   }
 }
-
-#terminal-command-label { color: inherit; }
