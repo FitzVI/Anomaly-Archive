@@ -1,5 +1,7 @@
 # Changelog
 
+- Show the number of assignments currently available in the terminal navigation.
+
 ## The Second Swipe
 - Added Intro Mission 03 after The Replacement Unit. Its access log, transit map and archived CCTV footage can be collected and attached to the case report.
 
