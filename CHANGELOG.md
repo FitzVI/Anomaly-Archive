@@ -1,5 +1,8 @@
 # Changelog
 
+## The Second Swipe
+- Added Intro Mission 03 after The Replacement Unit. Its access log, transit map and archived CCTV footage can be collected and attached to the case report.
+
 ## Mission 02 briefing clarity (draft)
 - Clarified where to find the reopening packet and described the attached nameplate photo without revealing the swap. Existing reopening messages show the revised wording.
 
