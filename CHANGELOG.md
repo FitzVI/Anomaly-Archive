@@ -1,5 +1,8 @@
 # Changelog
 
+## Player patch notes (draft)
+- Added a secondary Patch notes link on the main menu and a dedicated spoiler-free history for players.
+
 ## Prototype 011 maintenance (draft)
 - Guard career writes against stale tabs and serialize concurrent writes when browser locking is available.
 - Separate assignment and archive rendering, consolidate mailbox styles, and skip evaluating reports that already have mail.
