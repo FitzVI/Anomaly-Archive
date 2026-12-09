@@ -1,0 +1,202 @@
+body:has(#terminal:not([hidden])) .layout {
+  display: block;
+  padding-top: clamp(20px, 3vw, 36px);
+}
+
+body:has(#terminal:not([hidden])) .plate { display: none; }
+
+#terminal {
+  --console-bg: #101a1b;
+  --console-panel: #152122;
+  --console-rail: #111c1d;
+  --console-line: #35484a;
+  --console-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  border: 1px solid var(--console-line);
+  background: var(--console-bg);
+}
+
+.terminal-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+  padding: clamp(16px, 3vw, 26px);
+  background: var(--console-panel);
+  border-top: 2px solid var(--accent);
+}
+
+.terminal-banner .eyebrow {
+  color: var(--muted);
+  line-height: 1.5;
+  letter-spacing: .08em;
+  font-family: var(--console-mono);
+}
+
+#terminal-heading {
+  margin: 7px 0 0;
+  color: var(--paper);
+  font: 500 clamp(21px, 3.5vw, 34px)/1.15 var(--console-mono);
+  letter-spacing: -.035em;
+}
+
+.terminal-time {
+  display: grid;
+  gap: 4px;
+  font: 12px/1.4 var(--console-mono);
+  color: var(--muted);
+}
+
+.terminal-time time {
+  color: var(--accent);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.desk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding: 11px clamp(16px, 3vw, 26px);
+  border-block: 1px solid var(--console-line);
+  color: var(--muted);
+  font: 12px/1.5 var(--console-mono);
+}
+
+#terminal-clearance { color: var(--accent); }
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(158px, 195px) minmax(0, 1fr);
+  min-height: 440px;
+}
+
+.desk > nav {
+  display: flex;
+  flex-direction: column;
+  padding: 9px;
+  background: var(--console-rail);
+  border-right: 1px solid var(--console-line);
+}
+
+.desk button { width: 100%; }
+
+.desk > nav button {
+  min-height: 44px;
+  border: 0;
+  border-left: 2px solid transparent;
+  padding: 8px 10px;
+  font: 13px/1.35 var(--console-mono);
+  overflow-wrap: anywhere;
+}
+
+.desk > nav button[aria-current="page"] {
+  border-left-color: var(--accent);
+  color: var(--accent);
+  background: #253435;
+}
+
+.desk > nav button[data-back] {
+  margin-top: auto;
+  color: var(--muted);
+}
+
+.workspace {
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(14px, 3vw, 30px);
+}
+
+.workspace h3 {
+  margin: 0 0 16px;
+  color: var(--paper);
+  font: 500 clamp(18px, 2.5vw, 24px)/1.25 var(--console-mono);
+}
+
+.workspace section > h3 {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--console-line);
+}
+
+.workspace h4, .workspace .case-tabs button, .workspace .mail-tools button,
+.workspace .directory-filters button, .workspace .report-field, .workspace .report-submit,
+.workspace .directory-search label, .workspace .directory-search button {
+  font-family: var(--console-mono);
+}
+
+.workspace input, .workspace textarea {
+  width: 100%;
+  padding: 12px;
+  background: #0d1617;
+  color: var(--paper);
+  border: 1px solid #546769;
+  font: inherit;
+}
+
+.workspace textarea {
+  min-height: 180px;
+  resize: vertical;
+  font-family: var(--console-mono);
+}
+
+.workspace .case-tabs button, .workspace .report-field select {
+  background: var(--console-panel);
+}
+
+.workspace .case-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #253435;
+}
+
+.workspace .record p, .workspace .document-sheet p {
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .desk { grid-template-columns: minmax(0, 1fr); }
+  .desk > nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-right: 0;
+    border-bottom: 1px solid var(--console-line);
+  }
+  .desk > nav button[data-back] { margin-top: 0; }
+}
+
+body:has(#terminal:not([hidden])) main {
+  padding-top: clamp(18px, 3vw, 38px);
+}
+
+.workspace .report-field {
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.5fr);
+  gap: 10px 14px;
+  align-items: center;
+  margin-block: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--console-line);
+}
+
+.workspace .report-field select {
+  border-radius: 0;
+  min-width: 0;
+}
+
+.workspace .evidence-choice {
+  min-height: 44px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--console-line);
+}
+
+.workspace .evidence-choice:has(input:checked) {
+  background: var(--console-panel);
+}
+
+.desk .report-submit {
+  width: fit-content;
+  max-width: 100%;
+}
+
+@media (max-width: 520px) {
+  .workspace .report-field { grid-template-columns: minmax(0, 1fr); }
+}

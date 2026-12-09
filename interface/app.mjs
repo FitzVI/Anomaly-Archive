@@ -40,7 +40,6 @@ function updateProfile(){
  const level=levels[rank(career)];
  $('terminal-heading').textContent=level.name;
  $('terminal-clearance').textContent='CLEARANCE / '+level.clearance.toUpperCase();
- $('terminal-position').textContent='EMPLOYEE / '+level.name.toUpperCase();
  $('profile-department').textContent=level.name;
  $('profile-clearance').textContent=level.clearance;
  $('completed-count').textContent=completedCount(career,cases);

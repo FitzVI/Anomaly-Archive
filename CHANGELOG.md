@@ -1,5 +1,8 @@
 # Changelog
 
+## Employee terminal interface (draft)
+- Restyled the employee terminal with a command rail, clock and clearance strip, and a distinct case workspace.
+
 ## Player patch notes (draft)
 - Added a Patch notes button on the main menu and a dedicated spoiler-free history for players.
 
