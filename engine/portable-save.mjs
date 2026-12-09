@@ -1,5 +1,6 @@
 import {normalize} from './storage.mjs';
 import {migrateCareer} from './career.mjs';
+import {cases} from '../content/cases.mjs?v=skeleton-1';
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const strings=x=>Array.isArray(x)&&x.every(v=>typeof v==='string');
 const integer=x=>Number.isSafeInteger(x)&&x>=0;
@@ -22,5 +23,7 @@ export function importCareer(text){
  if(c.clock!==undefined&&(!Number.isFinite(c.clock)||Math.abs(c.clock)>8.64e15))throw Error('Invalid clock.');
  if(c.promotions!==undefined&&(!Array.isArray(c.promotions)||c.promotions.some(p=>!object(p)||p.from!==0||p.to!==1||typeof p.read!=='boolean'||typeof p.accepted!=='boolean')))throw Error('Invalid promotion history.');
  if(c.mailbox!==undefined&&(!Array.isArray(c.mailbox)||c.mailbox.some(m=>!object(m)||!['id','from','subject','body','received'].every(k=>typeof m[k]==='string')||typeof m.read!=='boolean'||!['inbox','archive','trash'].includes(m.folder)||(m.promotion!==undefined&&m.promotion!==0)||(m.attachment!==undefined&&(!object(m.attachment)||typeof m.attachment.title!=='string'||typeof m.attachment.body!=='string')))))throw Error('Invalid correspondence.');
- return migrateCareer(c);
+ const migrated=migrateCareer(c);
+ if(Object.keys(migrated.investigations).some(id=>!cases.some(d=>d.id===id)))throw Error('Save contains an investigation unavailable in this build.');
+ return migrated;
 }
