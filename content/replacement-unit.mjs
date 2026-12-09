@@ -13,7 +13,7 @@ const photo = {
     alt: 'Close-up of the air circulation unit nameplate stamped ACU-4172.',
     caption: 'Photographed by the installation technician at 06:41 IST.'
   },
-  body: 'The technician photographed the replacement from the aisle after fitting it in Bay E2.'
+  body: 'Technician’s photo of the unit installed in Bay E2.'
 };
 
 const handoff = {
@@ -53,11 +53,11 @@ export const replacementUnit = {
     action: 'Decide whether the east concourse can reopen now or should stay closed while the station verifies the unit.'
   },
   briefing: 'Station Operations requests clearance to reopen the east concourse. Its test packet contains a serial discrepancy. Determine which unit is installed, whether the test result applies, and what clearance Public Operations can issue. The west concourse remains in service.',
-  guidance: 'The packet and the optional supervisor hint are in Communications. Compare the station records against the Central Records Directory.',
+  guidance: 'Open the reopening packet under Evidence. The request, technician’s photo and optional supervisor hint are in Communications. Use the Central Records Directory to compare the station records.',
   openingMail: [
     {
       id: 'reopening-request', from: 'Station Operations', subject: 'East Concourse reopening request',
-      body: 'The east concourse is ready for your review. We believe the equipment serial in the photograph was transposed when the reopening packet was assembled. The west concourse remains open. Please confirm whether we can resume normal service.',
+      body: 'The equipment serial in the technician’s photo differs from the one in our reopening packet. We suspect a clerical error. The west concourse remains open. Can we reopen the east concourse on the test result cited in the packet?',
       attachment: photo
     },
     {
@@ -76,7 +76,7 @@ export const replacementUnit = {
     {
       id: 'reopening-packet', reference: 'OPS-E2-0705', title: 'Reopening packet', source: 'initial',
       origin: 'Station Operations', fields: [['Time', '07:05 IST'], ['Listed asset', 'ACU-4127'], ['Submitted certification', 'COM-E2-0540']],
-      body: 'East Concourse clearance requested for the morning service cycle. The asset entry identifies ACU-4127 and links to its passing operational test worksheet. Operations believes the photograph shows a clerical transposition.'
+      body: 'East Concourse clearance requested for the morning service cycle. The asset entry lists ACU-4127 and cites its passing operational test worksheet. The serial in the technician’s photo differs from the one listed here. Operations suspects a clerical error.'
     },
     photo,
     {

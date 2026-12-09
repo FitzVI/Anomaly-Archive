@@ -1,5 +1,5 @@
 import {trainingCase} from './training-case.mjs?v=skeleton-1';
-import {replacementUnit} from './replacement-unit.mjs?v=mission-02-photos';
+import {replacementUnit} from './replacement-unit.mjs?v=mission-02-story';
 const reviewResponse='Review the available records before drawing a definitive conclusion.';
 const fixtureEvaluation={
  evidenceLabels:{inconclusive:'Not sufficient to establish this conclusion',unsupported:'Not sufficient to establish this conclusion'},
