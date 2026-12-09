@@ -1,5 +1,8 @@
 # Changelog
 
+## Kestrel investigation locations (draft)
+- Added a location to every assignment, briefing links to the terminal map, and planet-scoped searches in the Central Records Directory.
+
 ## Prototype 011 maintenance (draft)
 - Guard career writes against stale tabs and serialize concurrent writes when browser locking is available.
 - Separate assignment and archive rendering, consolidate mailbox styles, and skip evaluating reports that already have mail.

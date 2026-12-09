@@ -1,10 +1,11 @@
-import {exportCareer,importCareer,maxSaveBytes} from '../engine/portable-save.mjs?v=maintenance-1';
+import {mountSolarSystem} from './solar-system.mjs?v=case-map';
+import {exportCareer,importCareer,maxSaveBytes} from '../engine/portable-save.mjs?v=case-map';
 import {createCareer,createSaveSession,key} from '../engine/storage.mjs?v=maintenance-1';
-import {mountDirectory} from './directory.mjs?v=mission-02';
-import {mountInvestigation} from './investigation.mjs?v=maintenance-1';
-import {discover} from '../engine/investigation.mjs?v=mission-02';
+import {mountDirectory} from './directory.mjs?v=case-map';
+import {mountInvestigation} from './investigation.mjs?v=case-map';
+import {discover} from '../engine/investigation.mjs?v=case-map';
 import {migrateCareer,stateFor,activeCaseId,statusFor,completedCount,resetCase} from '../engine/career.mjs?v=mission-02';
-import {cases} from '../content/cases.mjs?v=mission-02';
+import {cases} from '../content/cases.mjs?v=case-map';
 import {levels,rank,visibleCases,acceptPromotion} from '../engine/progression.mjs?v=mission-02';
 import {advance,timestamp,initClock} from '../engine/clock.mjs?v=skeleton-2';
 import {syncMail,unreadMail,resetCaseMail} from '../engine/mailbox.mjs?v=maintenance-1';
@@ -103,6 +104,22 @@ function archiveButton(parent,definition,label){
  parent.append(button);
 }
 
+function openCaseLocation(planet){
+ panel('map',{planet});
+ const heading=$('terminal-solar-system-title');
+ heading.tabIndex=-1;
+ heading.focus();
+}
+
+mountSolarSystem($('home-map'));
+const selectTerminalWorld=mountSolarSystem($('terminal-map'),{
+ prefix:'terminal-',
+ sitesOn:planet=>career?visibleCases(career,cases)
+  .filter(definition=>definition.location?.planet===planet&&stateFor(career,definition.id)&&statusFor(career,definition.id)!=='queued')
+  .map(definition=>definition.location.site):[],
+ searchWorld:planet=>panel('database',{planet})
+});
+
 function renderAssignments(){
  const root=$('case-root');
  root.replaceChildren();
@@ -137,7 +154,7 @@ function renderAssignments(){
    mountInvestigation(holder,career,persist,()=>{
     if(statusFor(career,definition.id)==='completed')openArchive(definition.id);
     else renderAssignments();
-   },definition);
+   },definition,openCaseLocation);
   }
   root.append(section);
  }
@@ -155,7 +172,7 @@ function renderArchive(){
  }
  for(const definition of completed)archiveButton(list,definition,' — open record');
  const selected=completed.find(definition=>definition.id===selectedArchive)||completed[0];
- mountInvestigation(record,career,persist,renderArchive,selected);
+ mountInvestigation(record,career,persist,renderArchive,selected,openCaseLocation);
 }
 
 function messages(){
@@ -174,14 +191,15 @@ function messages(){
  updateUnread();
 }
 
-function panel(name){
+function panel(name,{planet}={}){
  for(const view of document.querySelectorAll('[data-view]'))view.hidden=view.dataset.view!==name;
  for(const button of document.querySelectorAll('[data-panel]')){
   if(button.dataset.panel===name)button.setAttribute('aria-current','page');
   else button.removeAttribute('aria-current');
  }
- if(name==='database')mountDirectory($('directory-root'),career,persist);
+ if(name==='database')mountDirectory($('directory-root'),career,persist,{planet});
  if(name==='communications')messages();
+ if(name==='map')selectTerminalWorld(planet);
  if(name==='profile')updateProfile();
  if(name==='assignments'){
   try{renderAssignments()}catch(error){$('case-root').textContent='Assignment workspace failed to initialize: '+error.message}

@@ -3,11 +3,11 @@ import {evaluate} from '../engine/feedback.mjs?v=maintenance-1';
 import {stateFor,statusFor,accept} from '../engine/career.mjs?v=mission-02';
 import {canEdit,discover,submit,prerequisitesMet} from '../engine/investigation.mjs?v=mission-02';
 import {accessible} from '../engine/progression.mjs?v=mission-02';
-export function mountInvestigation(root,career,persist,refresh,c){
+export function mountInvestigation(root,career,persist,refresh,c,openLocation){
  const state=stateFor(career,c.id);root.replaceChildren();if(!accessible(career,c)||statusFor(career,c.id)==='queued')return;
  const el=(tag,txt,parent=root)=>{const n=document.createElement(tag);n.textContent=txt;parent.append(n);return n};
  const button=(txt,fn,parent=root)=>{const b=el('button',txt,parent);b.type='button';b.onclick=fn;return b};
- el('h3',c.title);if(c.training)el('p','Non-canon training simulation. Commercial case content is not included.');
+ el('h3',c.title);if(c.location&&openLocation){el('p',c.location.planet+' · '+c.location.site);button('View '+c.location.planet+' on the Kestrel map',()=>openLocation(c.location.planet)).className='case-location-link'}if(c.training)el('p','Non-canon training simulation. Commercial case content is not included.');
  if(!state){el('p',c.briefing);button('Accept assignment',()=>{if(accept(career,c))persist();refresh()});return}
  let tab=state.reports.length?'Report':'Briefing';const nav=el('div','');nav.className='case-tabs';const body=el('div','');
  const draw=()=>{body.replaceChildren();
