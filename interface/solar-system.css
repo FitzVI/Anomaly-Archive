@@ -1,4 +1,4 @@
-body:has(#home[hidden]) .solar-system {
+body:has(#home[hidden]) #home-map {
   display: none;
 }
 
@@ -141,4 +141,36 @@ body:has(#home[hidden]) .solar-system {
 
 @media (max-width: 680px) {
   .solar-system { max-width: 380px; }
+}
+
+
+#home-map {
+  padding: 0;
+}
+
+#terminal-map .solar-system {
+  margin-inline: auto;
+}
+
+.planet-case-links {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.planet-case-links h4 {
+  margin: 0;
+  font-weight: 500;
+}
+
+.planet-case-links ul {
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.planet-case-links button, .case-location-link {
+  color: var(--accent);
+}
+
+.desk .planet-marker {
+  width: 44px;
 }

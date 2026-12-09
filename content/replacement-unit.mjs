@@ -27,6 +27,7 @@ const retest = {
 export const replacementUnit = {
   id: 'intro-replacement-unit',
   title: 'The Replacement Unit',
+  location: {planet: 'Ordel', site: 'Harbor Transit Terminal'},
   prerequisite: 'training-001',
   required: false,
   reportPrompts: {
