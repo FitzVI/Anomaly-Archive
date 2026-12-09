@@ -5,7 +5,7 @@ import {replacementUnit as mission} from '../content/replacement-unit.mjs';
 import {accept,resetCase} from '../engine/career.mjs';
 import {discover,submit} from '../engine/investigation.mjs';
 import {evaluate} from '../engine/feedback.mjs';
-import {syncMail} from '../engine/mailbox.mjs';
+import {mailAttachments,syncMail} from '../engine/mailbox.mjs';
 import {visibleCases,eligible} from '../engine/progression.mjs';
 import {exportCareer,importCareer} from '../engine/portable-save.mjs';
 
@@ -58,4 +58,26 @@ test('the report requires evidence for both claims',()=>{
  assert.equal(evaluate(mission,{...report,evidence:['installation-photo','swap-handoff']}).evidence,'Partial');
  assert.equal(evaluate(mission,{...report,evidence:['worksheet','retest']}).evidence,'Partial');
  assert.equal(evaluate(mission,{...report,evidence:['swap-handoff','retest']}).evidence,'Sufficient');
+});
+
+test('previously delivered mail resolves both photographic records without changing the saved messages',()=>{
+ const photo=mailAttachments({attachment:{id:'installation-photo',title:'Old transcription'}},mission);
+ assert.equal(photo[0].format,'photo');
+ assert.equal(photo[0].media.path,'assets/mission-02/technician-nameplate.webp');
+
+ const reply={attachment:{id:'retest',title:'Retest queue entry'}};
+ const [queue,still]=mailAttachments(reply,mission);
+ assert.equal(queue.id,'retest');
+ assert.equal(still.media.path,'assets/mission-02/bay-e2-cctv.webp');
+ assert.deepEqual(reply.attachment,{id:'retest',title:'Retest queue entry'});
+
+ const c=career();
+ finishFirst(c);
+ const state=accept(c,mission);
+ assert.equal(discover(mission,state,still.id,'mail'),false);
+ assert.ok(discover(mission,state,'installation-photo','mail'));
+ assert.ok(discover(mission,state,'swap-handoff','request'));
+ assert.ok(discover(mission,state,still.id,'mail'));
+ assert.equal(evaluate(mission,{conclusion:'replacement',action:'hold',evidence:[still.id,'worksheet']}).evidence,'Partial');
+ assert.ok(importCareer(exportCareer(c)).investigations[mission.id].discovered.includes(still.id));
 });
