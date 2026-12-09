@@ -1,10 +1,10 @@
 import {renderDocument} from './documents.mjs?v=008';
-import {categories,searchDirectory,careerDirectory} from '../engine/directory.mjs?v=skeleton-2';
+import {categories,searchDirectory,careerDirectory} from '../engine/directory.mjs?v=mission-02';
 import {records} from '../content/public-records.mjs';
-import {cases} from '../content/cases.mjs?v=skeleton-2';
-import {stateFor} from '../engine/career.mjs?v=010.1';
-import {discover} from '../engine/investigation.mjs?v=006';
-import {levels,rank} from '../engine/progression.mjs?v=010';
+import {cases} from '../content/cases.mjs?v=mission-02';
+import {stateFor} from '../engine/career.mjs?v=mission-02';
+import {discover} from '../engine/investigation.mjs?v=mission-02';
+import {levels,rank} from '../engine/progression.mjs?v=mission-02';
 export function mountDirectory(root,career,persist){root.replaceChildren();const el=(tag,txt,parent=root)=>{const n=document.createElement(tag);n.textContent=txt;parent.append(n);return n};const button=(txt,parent,fn)=>{const b=el('button',txt,parent);b.type='button';b.onclick=fn;return b};let category='All records',selected=null,query='';
 el('div','ACCESS LEVEL: '+levels[rank(career)].clearance.toUpperCase()+' / CONNECTED').className='directory-meta';
 const form=el('form','');form.className='directory-search';const label=el('label','Search records',form);label.htmlFor='directory-query';const input=el('input','',form);input.id='directory-query';input.type='search';input.placeholder='Names, identifiers, keywords…';const go=el('button','Search',form);go.type='submit';

@@ -1,5 +1,5 @@
-import {statusFor} from './career.mjs?v=010.1';
-import {accessible} from './progression.mjs';
+import {statusFor} from './career.mjs?v=mission-02';
+import {accessible} from './progression.mjs?v=mission-02';
 export const categories=['All records','Correspondence','Logistics','Facilities','Personnel','Surveillance'];
 export function searchDirectory(records,query,category='All records'){const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!terms.length)return [];return records.filter(r=>(category==='All records'||r.category===category)&&terms.every(t=>[r.id,r.title,r.department,r.keywords].join(' ').toLowerCase().includes(t)))}
 export function buildDirectory(publicRecords,definition,state){const base=publicRecords.map(([title,body],i)=>({id:'PUB-00'+(i+1),title,body,department:'Public Operations',category:'Facilities',keywords:title+' '+body}));return [...base,...caseRecords(definition,state)]}

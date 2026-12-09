@@ -1,6 +1,15 @@
 export function newInvestigation(c){return {id:c.id,discovered:c.evidence.filter(e=>e.source==='initial').map(e=>e.id),reports:[],draft:{conclusion:'',action:'',evidence:[]}}}
 export function canEdit(s,mode){return s.reports.length===0||mode==='corrective'}
-export function discover(c,s,id,source){const e=c.evidence.find(e=>e.id===id);if(!e||e.source!==source||(e.requires&&!s.discovered.includes(e.requires)))return false;if(!s.discovered.includes(id))s.discovered.push(id);return true}
+export function prerequisitesMet(state,record){
+ return (!record.requires||state.discovered.includes(record.requires))&&
+  (!record.requiresAny||record.requiresAny.some(id=>state.discovered.includes(id)));
+}
+export function discover(c,s,id,source){
+ const record=c.evidence.find(e=>e.id===id);
+ if(!record||record.source!==source||!prerequisitesMet(s,record))return false;
+ for(const found of [id,...(record.delivers||[])])if(!s.discovered.includes(found))s.discovered.push(found);
+ return true;
+}
 export function search(c,q){q=q.trim().toLowerCase();return q?c.evidence.filter(e=>e.source==='search'&&[e.title,e.keywords].join(' ').toLowerCase().includes(q)):[]}
 export function scoreReport(c,draft){
  const evidence=[...new Set(draft.evidence)].filter(id=>c.evidence.some(e=>e.id===id));
