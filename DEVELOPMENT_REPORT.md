@@ -15,3 +15,7 @@ Base: Prototype 011, commit 783e0ee. No canonical content changed.
 ## Deferred
 - Expanded multimedia viewers; registration/verification workflows; explicit request/response state; generalized decision consequence and conditional correspondence rules; employee reference manual and optional guidance; progression refinements. These are not claimed complete.
 - Before merge, manually test desktop and iPhone Safari import/export, cancellation and invalid file handling. Confirm design choices with owner. Do not merge or release.
+
+## Integration review
+- Original patch CI run #148 passed. Import now rejects unavailable investigation IDs rather than allowing an unfinished unknown case to block assignments; regression covers both legacy and current saves.
+- Updated CI and browser verification remain required. No merge or publication authorized.
