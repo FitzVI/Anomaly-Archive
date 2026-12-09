@@ -71,7 +71,7 @@ body:has(#terminal:not([hidden])) .plate { display: none; }
   min-height: 440px;
 }
 
-.terminal-navigation > nav {
+:is(.terminal-navigation, .terminal-drawer) > nav {
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -82,7 +82,7 @@ body:has(#terminal:not([hidden])) .plate { display: none; }
 
 .desk button { width: 100%; }
 
-.terminal-navigation > nav button {
+:is(.terminal-navigation, .terminal-drawer) > nav button {
   min-height: 44px;
   border: 0;
   border-left: 2px solid transparent;
@@ -91,13 +91,13 @@ body:has(#terminal:not([hidden])) .plate { display: none; }
   overflow-wrap: anywhere;
 }
 
-.terminal-navigation > nav button[aria-current="page"] {
+:is(.terminal-navigation, .terminal-drawer) > nav button[aria-current="page"] {
   border-left-color: var(--accent);
   color: var(--accent);
   background: #253435;
 }
 
-.terminal-navigation > nav button[data-back] {
+:is(.terminal-navigation, .terminal-drawer) > nav button[data-back] {
   margin-top: auto;
   color: var(--muted);
 }
@@ -155,13 +155,13 @@ body:has(#terminal:not([hidden])) .plate { display: none; }
 
 @media (max-width: 720px) {
   .desk { grid-template-columns: minmax(0, 1fr); }
-  .terminal-navigation > nav {
+  :is(.terminal-navigation, .terminal-drawer) > nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border-right: 0;
     border-bottom: 1px solid var(--console-line);
   }
-  .terminal-navigation > nav button[data-back] { margin-top: 0; }
+  :is(.terminal-navigation, .terminal-drawer) > nav button[data-back] { margin-top: 0; }
 }
 
 body:has(#terminal:not([hidden])) main {
@@ -216,7 +216,6 @@ body:has(#terminal:not([hidden])) main {
   .terminal-commands {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
     min-height: 44px;
     border-bottom: 1px solid var(--console-line);
@@ -225,20 +224,48 @@ body:has(#terminal:not([hidden])) main {
     color: var(--accent);
   }
 
-  .terminal-command-caret {
-    width: 7px;
-    height: 7px;
-    margin-inline-end: 3px;
-    border: solid currentColor;
-    border-width: 0 1px 1px 0;
-    transform: rotate(45deg);
+  .terminal-menu-icon {
+    width: 17px;
+    height: 12px;
+    flex: none;
+    border-block: 1px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+    color: inherit;
   }
 
-  .terminal-commands[aria-expanded="true"] .terminal-command-caret {
-    transform: rotate(225deg);
+  .terminal-drawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(310px, calc(100% - 36px));
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-height: none;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-right: 1px solid var(--console-line);
+    background: var(--console-rail);
+    color: var(--paper);
   }
 
-  .terminal-commands[aria-expanded="false"] + nav { display: none; }
+  .terminal-drawer::backdrop { background: #080d0dbb; }
+  body:has(.terminal-drawer[open]) { overflow: hidden; }
+
+  .terminal-drawer > nav {
+    display: flex;
+    min-height: 0;
+    border: 0;
+  }
+
+  #close-terminal-drawer {
+    min-height: 52px;
+    padding: 12px 16px;
+    font: 13px/1.35 var(--console-mono);
+    color: var(--accent);
+  }
 }
 
 #terminal-command-label { color: inherit; }
