@@ -40,7 +40,6 @@ function updateProfile(){
  const level=levels[rank(career)];
  $('terminal-heading').textContent=level.name;
  $('terminal-clearance').textContent='CLEARANCE / '+level.clearance.toUpperCase();
- $('terminal-position').textContent='EMPLOYEE / '+level.name.toUpperCase();
  $('profile-department').textContent=level.name;
  $('profile-clearance').textContent=level.clearance;
  $('completed-count').textContent=completedCount(career,cases);
@@ -222,6 +221,7 @@ for(const button of document.querySelectorAll('[data-back]')){
    await saveCurrentCareer();
   }
   lastTick=null;
+  closeCommands();
   show('home');
  };
 }
@@ -239,7 +239,50 @@ $('start').onclick=async()=>{
  $('save-status').textContent=result==='unavailable'?'Local storage unavailable. Career will not persist after closing this page.':'';
 };
 
-for(const button of document.querySelectorAll('[data-panel]'))button.onclick=()=>panel(button.dataset.panel);
+const commands=$('terminal-commands');
+const drawer=$('terminal-drawer');
+const navigation=$('terminal-nav');
+const phoneLayout=window.matchMedia('(max-width: 600px)');
+
+function closeCommands(){
+ if(!drawer.open)return;
+ drawer.close();
+ commands.setAttribute('aria-expanded','false');
+}
+
+function placeTerminalNavigation(){
+ if(phoneLayout.matches){
+  drawer.append(navigation);
+ }else{
+  closeCommands();
+  $('terminal-navigation').append(navigation);
+ }
+}
+
+placeTerminalNavigation();
+phoneLayout.addEventListener('change',placeTerminalNavigation);
+commands.onclick=()=>{
+ if(!phoneLayout.matches||drawer.open)return;
+ drawer.showModal();
+ commands.setAttribute('aria-expanded','true');
+};
+$('close-terminal-drawer').onclick=closeCommands;
+drawer.addEventListener('cancel',event=>{
+ event.preventDefault();
+ closeCommands();
+});
+drawer.addEventListener('click',event=>{
+ if(event.target!==drawer)return;
+ const bounds=drawer.getBoundingClientRect();
+ if(event.clientX<bounds.left||event.clientX>bounds.right||
+    event.clientY<bounds.top||event.clientY>bounds.bottom)closeCommands();
+});
+for(const button of document.querySelectorAll('[data-panel]')){
+ button.onclick=()=>{
+  panel(button.dataset.panel);
+  closeCommands();
+ };
+}
 $('save-notes').onclick=async()=>{
  career.notes=$('notes').value;
  const result=await saveCurrentCareer();
