@@ -1,0 +1,144 @@
+body:has(#home[hidden]) .solar-system {
+  display: none;
+}
+
+.solar-system {
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  justify-self: center;
+  padding: clamp(12px, 2vw, 20px);
+  background: #121d1f;
+}
+
+.solar-system > h2 {
+  margin: 0 0 12px;
+  font-size: clamp(19px, 2.4vw, 25px);
+  color: var(--paper);
+}
+
+.orbital-chart {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 380px;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  background-color: #10191b;
+  background-image: linear-gradient(#2a3a3c 1px, transparent 1px), linear-gradient(90deg, #2a3a3c 1px, transparent 1px);
+  background-size: 10% 10%;
+}
+
+.orbit-ring, .solar-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-ring {
+  width: var(--orbit-diameter);
+  aspect-ratio: 1;
+  border: 1px solid #526766;
+}
+
+.solar-center {
+  width: 11px;
+  aspect-ratio: 1;
+  z-index: 1;
+  background: #f0ce8b;
+  box-shadow: 0 0 16px #d8b67c99;
+}
+
+.planet-marker {
+  position: absolute;
+  left: var(--planet-x);
+  top: var(--planet-y);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  z-index: 2;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.planet-marker::before {
+  content: '';
+  width: var(--planet-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 33% 27%, #fff8, transparent 65%), var(--planet-color);
+  box-shadow: inset -2px -2px 4px #0008, 0 0 0 1px #111b1c;
+}
+
+.planet-marker.ringed-planet::after {
+  content: '';
+  position: absolute;
+  width: 29px;
+  height: 7px;
+  border: 1px solid #f0d6a6;
+  border-radius: 50%;
+  rotate: -24deg;
+  pointer-events: none;
+}
+
+.planet-marker:hover, .planet-marker[aria-pressed="true"] {
+  border-color: var(--planet-color);
+  background: #dce8dd13;
+}
+
+.planet-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.planet-entry {
+  min-height: 44px;
+  padding: 5px 2px;
+  text-align: center;
+  font-size: clamp(12px, 1.4vw, 14px);
+  border: 1px solid transparent;
+}
+
+.planet-entry[aria-pressed="true"] {
+  color: var(--planet-color);
+  border-color: var(--planet-color);
+  background: #253436;
+}
+
+.planet-profile {
+  min-height: 135px;
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.planet-profile h3 {
+  margin: 0;
+  color: var(--planet-color);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.planet-profile .planet-type {
+  margin: 3px 0;
+  font: 12px/1.5 monospace;
+}
+
+.planet-profile .planet-bio {
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  .solar-system { max-width: 380px; }
+}
