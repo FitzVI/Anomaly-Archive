@@ -3,7 +3,7 @@ import {createCareer,createSaveSession,key} from '../engine/storage.mjs?v=mainte
 import {mountDirectory} from './directory.mjs?v=mission-03';
 import {mountInvestigation} from './investigation.mjs?v=mission-03';
 import {discover} from '../engine/investigation.mjs?v=mission-02';
-import {migrateCareer,stateFor,activeCaseId,statusFor,completedCount,resetCase} from '../engine/career.mjs?v=mission-02';
+import {migrateCareer,stateFor,activeCaseId,availableAssignments,statusFor,completedCount,resetCase} from '../engine/career.mjs?v=assignment-count';
 import {cases} from '../content/cases.mjs?v=mission-03';
 import {levels,rank,visibleCases,acceptPromotion} from '../engine/progression.mjs?v=mission-02';
 import {advance,timestamp,initClock} from '../engine/clock.mjs?v=skeleton-2';
@@ -54,7 +54,7 @@ function enter(){
  show('terminal');
  tick();
  panel('overview');
- updateUnread();
+ updateNavigationCounts();
  $('notes').value=career.notes;
  $('notes-status').textContent='';
  $('career-mode').textContent='Consequence mode: '+(career.mode==='permanent'?'Permanent':'Corrective');
@@ -81,13 +81,18 @@ async function saveCurrentCareer(){
 function persist(){
  tick();
  syncMail(career,cases);
- updateUnread();
+ updateNavigationCounts();
  return saveCurrentCareer();
 }
 
-function updateUnread(){
- const count=unreadMail(career);
- document.querySelector('[data-panel="communications"]').textContent='Communications'+(count?' ('+count+')':'');
+function updateNavigationCounts(){
+ const counts=[
+  ['assignments','Assignments',availableAssignments(career,cases).length],
+  ['communications','Communications',unreadMail(career)]
+ ];
+ for(const [panel,label,count] of counts){
+  document.querySelector('[data-panel="'+panel+'"]').textContent=label+(count?' ('+count+')':'');
+ }
 }
 
 function openArchive(caseId){
@@ -119,7 +124,7 @@ function renderAssignments(){
   const heading=document.createElement('h4');
   heading.textContent=label;
   section.append(heading);
-  const matches=definitions.filter(definition=>statusFor(career,definition.id)===status);
+  const matches=status==='available'?availableAssignments(career,cases):definitions.filter(definition=>statusFor(career,definition.id)===status);
   if(status==='available')matches.sort((a,b)=>Number(Boolean(b.prerequisite))-Number(Boolean(a.prerequisite)));
   if(!matches.length){
    const empty=document.createElement('p');
@@ -170,7 +175,7 @@ function messages(){
   persist();
   return true;
  },caseId=>visibleCases(career,cases).find(item=>item.id===caseId));
- updateUnread();
+ updateNavigationCounts();
 }
 
 function panel(name){
