@@ -1,4 +1,3 @@
-export function assignmentStatus(career){return !career.investigation?'available':career.investigation.reports.length?'completed':'active'}
 import { scoreReport } from './investigation.mjs?v=mission-02';
 function evaluateGroupedEvidence(c,r,{accurate,evidence},fact,relevance){
  const covered=c.supportGroups.map(group=>group.some(id=>evidence.includes(id)));
@@ -24,6 +23,3 @@ export function evaluate(c,r){
  const defaults={sufficient:'Your documentation supports the determination.',partial:'Your determination requires stronger supporting records.',inconclusive:'Further review is appropriate when the available records do not establish a cause.',contradictory:'The attached records contradict the selected conclusion. Reconsider your determination.',unsupported:'Review the available records before drawing a definitive conclusion.'};
  return {fact,relevance,evidence:rule.evidenceLabels?.[responseKey]||result,response:rule.responses?.[responseKey]||defaults[responseKey]};
 }
-export function unreadCount(career){return Math.max(0,(career.investigation?.reports.length||0)-(career.readReports||0))}
-
-export function resetTraining(career){if(career.investigation?.id!=='training-001')return false;delete career.investigation;delete career.readReports;return true}

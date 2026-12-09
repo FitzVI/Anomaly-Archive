@@ -1,28 +1,106 @@
 import {timestamp} from './clock.mjs?v=skeleton-2';
-import {evaluate} from './feedback.mjs?v=mission-02';
+import {evaluate} from './feedback.mjs?v=maintenance-1';
 import {offer,levels,visibleCases,eligible} from './progression.mjs?v=mission-02';
-export function mailbox(c){if(!Array.isArray(c.mailbox))c.mailbox=[];return c.mailbox}
-export function deliver(c,m){const box=mailbox(c);const existing=box.find(x=>x.id===m.id);if(existing)return existing;const item={...m,received:timestamp(c),read:!!m.read,folder:'inbox'};box.push(item);return item}
-export function syncMail(c,cases){
- deliver(c,{id:'welcome',from:'Employee Services',subject:'Welcome to IMDH',body:'Welcome to Public Operations. Familiarize yourself with the employee network before your first assignment.'});
- for(const d of visibleCases(c,cases)){
-  const state=c.investigations?.[d.id];
-  if(!state)continue;
-  for(const message of d.openingMail||[])deliver(c,{...message,id:d.id+':'+message.id,caseId:d.id});
-  for(const [recordId,message] of Object.entries(d.requestMail||{})){
-   if(state.discovered.includes(recordId))deliver(c,{...message,id:d.id+':request:'+recordId,caseId:d.id});
-  }
-  for(const [i,r] of state.reports.entries()){
- const e=evaluate(d,r),id=d.id+':report:'+i;
- deliver(c,{id,caseId:d.id,from:levels[d.minClearance||0].name+' Supervisor',subject:d.title+' / Report '+(i+1)+' evaluation',body:e.fact+' · '+e.relevance+' · Evidence: '+e.evidence+'. '+e.response+' '+r.outcome,read:i<(c.readByCase?.[d.id]||0),attachment:{title:'Submitted report '+(i+1),body:['Conclusion: '+(d.conclusions.find(option=>option.id===r.conclusion)?.label||r.conclusion),'Action: '+(d.actions.find(option=>option.id===r.action)?.label||r.action),'Evidence: '+r.evidence.map(id=>d.evidence.find(record=>record.id===id)?.title||id).join(', ')].join('\n')}});
- if(d.id==='training-001'&&i===0)deliver(c,{id:id+':followup',caseId:d.id,from:'Training Logistics Desk',subject:'Training follow-up',body:r.conclusion===d.correct?'Your determination has been received. Thank you for reviewing the routing records.':'Your determination has been received. Further documentation may be available in the directory.'});
- }}
- for(const p of offer(c,cases).filter(p=>p.accepted||eligible(c,cases)))deliver(c,{id:'promotion:'+p.from,from:levels[p.from].name+' Supervisor',subject:'Notice of reassignment',body:'Following a review of your recent assignments, I have recommended you for reassignment to '+levels[p.to].name+'. Please confirm your acceptance at your convenience.',priority:true,promotion:p.from,read:p.read});
- c.mailbox=mailbox(c).filter(m=>m.promotion===undefined||c.promotions.some(p=>p.from===m.promotion&&(p.accepted||eligible(c,cases))));
- return mailbox(c)
+
+export function mailbox(career){
+ if(!Array.isArray(career.mailbox))career.mailbox=[];
+ return career.mailbox;
 }
-export function unreadMail(c){return mailbox(c).filter(m=>m.folder==='inbox'&&!m.read).length}
-export function moveMail(c,id,folder){const m=mailbox(c).find(x=>x.id===id);if(!m||!['inbox','archive','trash'].includes(folder))return false;m.folder=folder;return true}
-export function readMail(c,id){const m=mailbox(c).find(x=>x.id===id);if(m){m.read=true;if(m.promotion!==undefined){const p=c.promotions?.find(p=>p.from===m.promotion);if(p)p.read=true}}return m}
-export function searchMail(c,folder,q=''){const terms=q.trim().toLowerCase().split(/\s+/).filter(Boolean);return mailbox(c).filter(m=>m.folder===folder&&terms.every(t=>(m.from+' '+m.subject+' '+m.body).toLowerCase().includes(t))).slice().reverse()}
-export function resetCaseMail(c,id){c.mailbox=mailbox(c).filter(m=>m.caseId!==id)}
+
+function appendMail(career,message){
+ const item={...message,received:timestamp(career),read:!!message.read,folder:'inbox'};
+ mailbox(career).push(item);
+ return item;
+}
+
+export function deliver(career,message){
+ return mailbox(career).find(item=>item.id===message.id)||appendMail(career,message);
+}
+
+function reportEvaluation(career,definition,report,index,id){
+ const result=evaluate(definition,report);
+ const conclusion=definition.conclusions.find(option=>option.id===report.conclusion)?.label||report.conclusion;
+ const action=definition.actions.find(option=>option.id===report.action)?.label||report.action;
+ const evidence=report.evidence.map(id=>definition.evidence.find(record=>record.id===id)?.title||id);
+ return {
+  id,caseId:definition.id,from:levels[definition.minClearance||0].name+' Supervisor',
+  subject:definition.title+' / Report '+(index+1)+' evaluation',
+  body:result.fact+' · '+result.relevance+' · Evidence: '+result.evidence+'. '+result.response+' '+report.outcome,
+  read:index<(career.readByCase?.[definition.id]||0),
+  attachment:{title:'Submitted report '+(index+1),body:['Conclusion: '+conclusion,'Action: '+action,'Evidence: '+evidence.join(', ')].join('\n')}
+ };
+}
+
+export function syncMail(career,cases){
+ const delivered=new Set(mailbox(career).map(message=>message.id));
+ const send=message=>{
+  if(delivered.has(message.id))return;
+  appendMail(career,message);
+  delivered.add(message.id);
+ };
+ send({id:'welcome',from:'Employee Services',subject:'Welcome to IMDH',body:'Welcome to Public Operations. Familiarize yourself with the employee network before your first assignment.'});
+ for(const definition of visibleCases(career,cases)){
+  const state=career.investigations?.[definition.id];
+  if(!state)continue;
+  for(const message of definition.openingMail||[])send({...message,id:definition.id+':'+message.id,caseId:definition.id});
+  for(const [recordId,message] of Object.entries(definition.requestMail||{})){
+   if(state.discovered.includes(recordId))send({...message,id:definition.id+':request:'+recordId,caseId:definition.id});
+  }
+  for(const [index,report] of state.reports.entries()){
+   const id=definition.id+':report:'+index;
+   if(!delivered.has(id))send(reportEvaluation(career,definition,report,index,id));
+   if(definition.id==='training-001'&&index===0){
+    send({
+     id:id+':followup',caseId:definition.id,from:'Training Logistics Desk',subject:'Training follow-up',
+     body:report.conclusion===definition.correct?'Your determination has been received. Thank you for reviewing the routing records.':'Your determination has been received. Further documentation may be available in the directory.'
+    });
+   }
+  }
+ }
+ const promotions=offer(career,cases);
+ const eligibleForPromotion=eligible(career,cases);
+ const activePromotions=promotions.filter(promotion=>promotion.accepted||eligibleForPromotion);
+ for(const promotion of activePromotions){
+  send({
+   id:'promotion:'+promotion.from,from:levels[promotion.from].name+' Supervisor',subject:'Notice of reassignment',
+   body:'Following a review of your recent assignments, I have recommended you for reassignment to '+levels[promotion.to].name+'. Please confirm your acceptance at your convenience.',
+   priority:true,promotion:promotion.from,read:promotion.read
+  });
+ }
+ career.mailbox=mailbox(career).filter(message=>message.promotion===undefined||activePromotions.some(promotion=>promotion.from===message.promotion));
+ return career.mailbox;
+}
+
+export function unreadMail(career){
+ return mailbox(career).filter(message=>message.folder==='inbox'&&!message.read).length;
+}
+
+export function moveMail(career,id,folder){
+ const message=mailbox(career).find(item=>item.id===id);
+ if(!message||!['inbox','archive','trash'].includes(folder))return false;
+ message.folder=folder;
+ return true;
+}
+
+export function readMail(career,id){
+ const message=mailbox(career).find(item=>item.id===id);
+ if(message){
+  message.read=true;
+  if(message.promotion!==undefined){
+   const promotion=career.promotions?.find(item=>item.from===message.promotion);
+   if(promotion)promotion.read=true;
+  }
+ }
+ return message;
+}
+
+export function searchMail(career,folder,query=''){
+ const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ return mailbox(career).filter(message=>message.folder===folder&&terms.every(term=>
+  (message.from+' '+message.subject+' '+message.body).toLowerCase().includes(term)
+ )).reverse();
+}
+
+export function resetCaseMail(career,id){
+ career.mailbox=mailbox(career).filter(message=>message.caseId!==id);
+}

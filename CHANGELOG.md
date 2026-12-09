@@ -1,5 +1,9 @@
 # Changelog
 
+## Prototype 011 maintenance (draft)
+- Guard career writes against stale tabs and serialize concurrent writes when browser locking is available.
+- Separate assignment and archive rendering, consolidate mailbox styles, and skip evaluating reports that already have mail.
+
 ## Prototype 011 — The Replacement Unit
 - Added Intro Mission 02, The Replacement Unit, after the first investigation. Includes evidence attachments, alternate request prerequisites, and case-specific report guidance. Existing rank requirements and saved investigations are retained.
 
