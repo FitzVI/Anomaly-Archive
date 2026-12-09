@@ -1,16 +1,16 @@
 
 'use strict';
-import {exportCareer,importCareer} from '../engine/portable-save.mjs?v=skeleton-1';
+import {exportCareer,importCareer,maxSaveBytes} from '../engine/portable-save.mjs?v=skeleton-2';
 import {read,save,createCareer} from '../engine/storage.mjs';
-import {mountDirectory} from './directory.mjs?v=010.1';
-import {mountInvestigation} from './investigation.mjs?v=skeleton-1';
-import {evaluate} from '../engine/feedback.mjs?v=skeleton-1';
+import {mountDirectory} from './directory.mjs?v=skeleton-2';
+import {mountInvestigation} from './investigation.mjs?v=skeleton-2';
+import {evaluate} from '../engine/feedback.mjs?v=skeleton-2';
 import {migrateCareer,stateFor,activeCaseId,statusFor,completedCount,unread,resetCase} from '../engine/career.mjs?v=010.1';
-import {cases} from '../content/cases.mjs?v=skeleton-1';
+import {cases} from '../content/cases.mjs?v=skeleton-2';
 import {levels,rank,visibleCases,offer,acceptPromotion} from '../engine/progression.mjs?v=010';
-import {advance,timestamp,initClock} from '../engine/clock.mjs?v=011';
-import {syncMail,unreadMail,resetCaseMail} from '../engine/mailbox.mjs?v=skeleton-1';
-import {mountMailbox} from './mailbox.mjs?v=skeleton-1';
+import {advance,timestamp,initClock} from '../engine/clock.mjs?v=skeleton-2';
+import {syncMail,unreadMail,resetCaseMail} from '../engine/mailbox.mjs?v=skeleton-2';
+import {mountMailbox} from './mailbox.mjs?v=skeleton-2';
 let lastTick=null;
 function tick(){const now=performance.now();if(career&&!$('terminal').hidden&&!document.hidden){if(lastTick!==null)advance(career,Math.min(now-lastTick,2000));lastTick=now;$('terminal-clock').textContent=timestamp(career)}else lastTick=null}
 setInterval(tick,1000);
@@ -39,14 +39,17 @@ $('reset-training').onclick=()=>{if(!confirm('Reset training investigation? All 
 
 $('export-career').onclick=()=>{
  if(!career)return;
- const url=URL.createObjectURL(new Blob([exportCareer(career)],{type:'application/json'}));
+ const file=new Blob([exportCareer(career)],{type:'application/json'});
+ if(file.size>maxSaveBytes){$('status').textContent='This career is too large to export as an importable save.';return}
+ $('status').textContent='';
+ const url=URL.createObjectURL(file);
  const a=document.createElement('a');a.href=url;a.download='anomaly-archives-career.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
 };
 $('import-career').onclick=()=>$('career-file').click();
 $('career-file').onchange=async()=>{
  const input=$('career-file'),file=input.files[0];input.value='';if(!file)return;
  try{
-  if(file.size>2_000_000)throw Error('Save is too large.');
+  if(file.size>maxSaveBytes)throw Error('Save is too large.');
   const next=importCareer(await file.text());
   if(career&&!confirm('Replace this device’s current career? Export it first if you want to keep it.'))return;
   if(!save(storage,next))throw Error('Local storage unavailable; current career was not replaced.');

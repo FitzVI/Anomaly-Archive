@@ -31,3 +31,36 @@ test('unavailable investigation cannot block an imported career',()=>{
  const s=newInvestigation(cases[0]);s.id='unavailable-case';
  for(const career of [{mode:'corrective',investigation:s},{mode:'corrective',investigations:{[s.id]:s}}])assert.throws(()=>importCareer(JSON.stringify(career)),/unavailable/);
 });
+
+test('rejects saves that would strand an active case or unsubmitable report',()=>{
+ const restricted=newInvestigation(cases[3]);
+ assert.throws(()=>importCareer(exportCareer({mode:'corrective',investigation:restricted})),/clearance/);
+ assert.deepEqual(importCareer(exportCareer({mode:'corrective',clearanceLevel:1,investigation:restricted})).investigations[restricted.id],restricted);
+ const state=newInvestigation(cases[0]);
+ const career={mode:'corrective',investigation:state};
+ state.draft.evidence=['receipt'];
+ assert.throws(()=>importCareer(exportCareer(career)),/report draft/);
+ state.draft.evidence=[];
+ state.draft.action='retired-action';
+ assert.throws(()=>importCareer(exportCareer(career)),/report draft/);
+ state.draft.action='';
+ state.discovered.push('retired-evidence');
+ assert.throws(()=>importCareer(exportCareer(career)),/discovered evidence/);
+ state.discovered.pop();
+ state.reports.push({conclusion:'retired-finding',action:'recover',evidence:[],outcome:'old result'});
+ assert.throws(()=>importCareer(exportCareer(career)),/submitted report/);
+});
+
+test('limits portable saves by UTF-8 bytes',()=>{
+ assert.throws(()=>importCareer(exportCareer({mode:'corrective',notes:'é'.repeat(1_000_000)})),/too large/);
+});
+
+test('existing fixture review text and zero-evidence rules are preserved',()=>{
+ const d=cases[1];
+ const response='Review the available records before drawing a definitive conclusion.';
+ assert.deepEqual(evaluate(d,{conclusion:'unknown',evidence:[]}),{
+  fact:'Inconclusive',relevance:'No records attached',evidence:'Not sufficient to establish this conclusion',response
+ });
+ assert.equal(evaluate(d,{conclusion:'verified',evidence:[]}).response,response);
+ assert.equal(evaluate({...d,evaluation:{minimumSupport:0}},{conclusion:'verified',evidence:[]}).evidence,'Sufficient');
+});

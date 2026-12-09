@@ -1,7 +1,7 @@
 import {renderDocument} from './documents.mjs?v=008';
-import {evaluate} from '../engine/feedback.mjs?v=skeleton-1';
+import {evaluate} from '../engine/feedback.mjs?v=skeleton-2';
 import {stateFor,statusFor,accept} from '../engine/career.mjs?v=010.1';
-import {newInvestigation,canEdit,discover,search,submit} from '../engine/investigation.mjs?v=skeleton-1';
+import {newInvestigation,canEdit,discover,search,submit} from '../engine/investigation.mjs?v=skeleton-2';
 import {accessible} from '../engine/progression.mjs?v=010';
 export function mountInvestigation(root,career,persist,refresh,c){
  const state=stateFor(career,c.id);root.replaceChildren();if(!accessible(career,c)||statusFor(career,c.id)==='queued')return;

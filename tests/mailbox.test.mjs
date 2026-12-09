@@ -9,3 +9,10 @@ test('legacy reports, attachments and reset',()=>{const d=cases[0],c={investigat
 test('promotion recoverable without duplication',()=>{const c={investigations:Object.fromEntries(cases.slice(0,3).map(d=>[d.id,{reports:[{conclusion:d.correct,action:'file',evidence:d.support,outcome:'Test'}]}]))};syncMail(c,cases);const p=c.mailbox.find(m=>m.priority);assert.ok(p);moveMail(c,p.id,'trash');syncMail(c,cases);assert.equal(c.mailbox.filter(m=>m.priority).length,1);assert.equal(searchMail(c,'trash').length,1)});
 
 test('reset withdraws invalid promotion and read status synchronizes',()=>{const c={investigations:Object.fromEntries(cases.slice(0,3).map(d=>[d.id,{reports:[{conclusion:d.correct,action:'file',evidence:d.support,outcome:'Test'}]}]))};syncMail(c,cases);const p=c.mailbox.find(m=>m.priority);readMail(c,p.id);assert.equal(c.promotions[0].read,true);delete c.investigations[cases[0].id];syncMail(c,cases);assert.equal(c.mailbox.some(m=>m.priority),false)});
+
+test('an imported clock at the Date limit continues to render safely',()=>{
+ const c={clock:8.64e15};
+ advance(c,1000);
+ assert.equal(c.clock,8.64e15);
+ assert.match(timestamp(c),/^\+275760\.09\.13 00:00:00$/);
+});
