@@ -6,9 +6,14 @@ const worksheet = {
 };
 
 const photo = {
-  id: 'installation-photo', reference: 'PHOTO-E2-0641', title: 'Installation photo transcription', source: 'mail',
-  origin: 'Station Maintenance', fields: [['Time', '06:41 IST'], ['Plate', 'ACU-4172'], ['Wall marker', 'EAST CONCOURSE / BAY E2']],
-  body: 'The equipment plate and the wall marker are both visible in the frame. The plate is photographed from the aisle beside the installed unit.'
+  id: 'installation-photo', reference: 'PHOTO-E2-0641', title: 'Technician photo — installed nameplate', source: 'mail', format: 'photo',
+  origin: 'Station Maintenance', fields: [['Time', '06:41 IST'], ['Plate', 'ACU-4172'], ['Logged location', 'East Concourse / Bay E2']],
+  media: {
+    path: 'assets/mission-02/technician-nameplate.webp',
+    alt: 'Close-up of the air circulation unit nameplate stamped ACU-4172.',
+    caption: 'Photographed by the installation technician at 06:41 IST.'
+  },
+  body: 'The technician photographed the replacement from the aisle after fitting it in Bay E2.'
 };
 
 const handoff = {
@@ -18,8 +23,21 @@ const handoff = {
   body: 'ACU-4127 went out of service at 06:05. We fitted the fleet spare at 06:32. The passed worksheet in the station packet was signed before the replacement.'
 };
 
+const swapStill = {
+  id: 'bay-e2-cctv', reference: 'CCTV-E2-0632', title: 'Bay E2 CCTV still — equipment swap',
+  source: 'mail', format: 'photo', requires: 'swap-handoff',
+  origin: 'Station Maintenance / East Concourse', fields: [['Camera', 'Bay E2'], ['Captured', '06:32 IST']],
+  media: {
+    path: 'assets/mission-02/bay-e2-cctv.webp',
+    alt: 'Ceiling camera view of two technicians fitting a cabinet in Bay E2. A second cabinet sits on a dolly.',
+    caption: 'Bay E2 camera archive · 06:32 IST'
+  },
+  body: 'The crew is fitting a cabinet into the bay. Another cabinet is on a dolly. The camera angle is too wide to read either nameplate.'
+};
+
 const retest = {
   id: 'retest', reference: 'QUEUE-E2-0712', title: 'Retest queue entry', source: 'followup',
+  relatedAttachments: ['bay-e2-cctv'],
   origin: 'Station Testing', fields: [['Time', '07:12 IST'], ['Asset', 'ACU-4172'], ['Status', 'Queued']],
   body: 'The newly installed unit is still awaiting its operational test. No accepted result is attached to this entry.'
 };
@@ -50,7 +68,7 @@ export const replacementUnit = {
   requestMail: {
     'swap-handoff': {
       from: 'Station Maintenance', subject: 'Response — East Concourse swap',
-      body: 'Here is the maintenance handoff you requested. The testing desk has also supplied the queue entry for the replacement unit.',
+      body: 'Here is the maintenance handoff you requested. I’ve included a still from the bay camera. The testing desk supplied the queue entry for the replacement unit.',
       attachment: retest
     }
   },
@@ -73,7 +91,7 @@ export const replacementUnit = {
       fields: [['Asset', 'ACU-4172'], ['Class', 'Air-circulation unit'], ['Listed status', 'Fleet spare']],
       body: '4127 and 4172 are separately registered units of the same class. Station Maintenance holds any emergency transfer paperwork before posting.'
     },
-    worksheet, handoff, retest
+    worksheet, handoff, retest, swapStill
   ],
   conclusions: [
     {id: 'typo', label: 'The unit matches the packet. The discrepancy is a typo.'},

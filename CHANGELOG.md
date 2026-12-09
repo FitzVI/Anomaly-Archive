@@ -1,5 +1,8 @@
 # Changelog
 
+## The Replacement Unit (draft)
+- Added the technician’s nameplate photo and a collectible Bay E2 CCTV still to the existing Mission 02 correspondence. Older careers can open both images from their original messages.
+
 ## Employee terminal interface (draft)
 - Restyled the employee terminal with a command rail, clock and clearance strip, and a distinct case workspace. On narrow screens, the three-line button in the top-right corner opens a sidebar.
 

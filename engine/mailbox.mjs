@@ -71,6 +71,16 @@ export function syncMail(career,cases){
  return career.mailbox;
 }
 
+// Resolve case attachments from the current records so previously delivered mail can display new media.
+export function mailAttachments(message,definition){
+ const saved=message.attachment;
+ if(!saved)return [];
+ const record=definition?.evidence.find(item=>item.id===saved.id);
+ if(!record)return [{...saved,format:'document'}];
+ const related=(record.relatedAttachments||[]).map(id=>definition.evidence.find(item=>item.id===id)).filter(Boolean);
+ return [record,...related];
+}
+
 export function unreadMail(career){
  return mailbox(career).filter(message=>message.folder==='inbox'&&!message.read).length;
 }
