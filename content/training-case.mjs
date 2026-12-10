@@ -5,7 +5,7 @@ export const trainingCase={
  briefing:'A training facility reports a missing equipment shipment. Reconcile the records and recommend a response.',
  evidence:[
  {id:'complaint',title:'Facility complaint',body:'Training depot reports that shipment SIM-42 has not arrived.',source:'initial'},
- {id:'manifest',title:'Cargo manifest',body:'SIM-42: twelve pump assemblies, destination Depot A.',source:'initial'},
+ {id:'manifest',title:'Cargo manifest',body:'Shipment ID: SIM-42. Twelve pump assemblies, destination Depot A.\n\nTo trace this shipment, open Databases and search for SIM-42.',source:'initial'},
  {id:'delivery',title:'Delivery confirmation',body:'SIM-42 marked delivered by automated scanner.',source:'initial'},
  {id:'email-dispatch',title:'Email record — Dispatch correspondence',format:'email',category:'Correspondence',reference:'EML-0184',origin:'Depot A / Receiving',fields:[['From','Depot A receiving desk'],['To','Central dispatch'],['Subject','SIM-42 delivery query']],body:'Our receiving team has not logged this shipment. Please verify the destination against the dispatch register before we escalate the discrepancy.',source:'search',keywords:'SIM-42 email correspondence dispatch receiving depot A'},
  {id:'routing',title:'Routing record',category:'Logistics',reference:'LOG-0043',origin:'Central Dispatch',body:'SIM-42 was assigned to Depot B after a routing entry error.',source:'search',keywords:'SIM-42 depot routing'},

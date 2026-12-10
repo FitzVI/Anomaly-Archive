@@ -1,4 +1,4 @@
-import {trainingCase} from './training-case.mjs?v=skeleton-1';
+import {trainingCase} from './training-case.mjs?v=manifest-cue';
 import {replacementUnit} from './replacement-unit.mjs?v=mission-mail';
 import {secondSwipe} from './second-swipe.mjs?v=mission-03';
 const reviewResponse='Review the available records before drawing a definitive conclusion.';
