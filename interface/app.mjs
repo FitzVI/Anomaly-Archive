@@ -1,14 +1,14 @@
-import {exportCareer,importCareer,maxSaveBytes} from '../engine/portable-save.mjs?v=manifest-cue';
+import {exportCareer,importCareer,maxSaveBytes} from '../engine/portable-save.mjs?v=basin-door';
 import {createCareer,createSaveSession,key} from '../engine/storage.mjs?v=maintenance-1';
-import {mountDirectory} from './directory.mjs?v=manifest-cue';
-import {mountInvestigation} from './investigation.mjs?v=mission-mail';
+import {mountDirectory} from './directory.mjs?v=basin-door';
+import {mountInvestigation} from './investigation.mjs?v=basin-door';
 import {discover} from '../engine/investigation.mjs?v=mission-02';
 import {migrateCareer,stateFor,activeCaseId,availableAssignments,statusFor,completedCount,resetCase} from '../engine/career.mjs?v=assignment-count';
-import {cases} from '../content/cases.mjs?v=manifest-cue';
+import {cases} from '../content/cases.mjs?v=basin-door';
 import {levels,rank,visibleCases,acceptPromotion} from '../engine/progression.mjs?v=mission-02';
 import {advance,timestamp,initClock} from '../engine/clock.mjs?v=skeleton-2';
 import {syncMail,unreadMail,resetCaseMail} from '../engine/mailbox.mjs?v=mission-mail';
-import {mountMailbox} from './mailbox.mjs?v=mission-mail';
+import {mountMailbox} from './mailbox.mjs?v=basin-door';
 
 const $ = id => document.getElementById(id);
 const saveSession = createSaveSession(

@@ -17,7 +17,8 @@ function renderMedia(article,{format,media}){
  const unavailable=isVideo?'Footage unavailable.':'Photograph unavailable.';
  if(safeMediaPath(media?.path,format)){
   const figure=element('figure','',article);
-  const source=new URL('../'+media.path,import.meta.url).href;
+  const source=new URL('../'+media.path,import.meta.url);
+  if(media.version)source.searchParams.set('v',media.version);
   const player=element(isVideo?'video':'img','',figure);
   if(isVideo){
    player.controls=true;
