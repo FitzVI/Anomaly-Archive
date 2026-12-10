@@ -1,4 +1,4 @@
-import {renderDocument} from './documents.mjs?v=mission-03';
+import {renderDocument} from './documents.mjs?v=basin-door';
 import {evaluate} from '../engine/feedback.mjs?v=maintenance-1';
 import {stateFor,statusFor,accept} from '../engine/career.mjs?v=mission-02';
 import {canEdit,discover,submit,prerequisitesMet} from '../engine/investigation.mjs?v=mission-02';

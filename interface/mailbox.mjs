@@ -1,5 +1,5 @@
 import {searchMail,readMail,moveMail,mailAttachments} from '../engine/mailbox.mjs?v=mission-mail';
-import {renderDocument} from './documents.mjs?v=mission-03';
+import {renderDocument} from './documents.mjs?v=basin-door';
 export function mountMailbox(root,c,persist,onPromotion,collectAttachment,caseForMail,openId){
  let folder='inbox',query='',selected=null;
  const target=openId&&c.mailbox.find(message=>message.id===openId&&message.folder==='inbox');

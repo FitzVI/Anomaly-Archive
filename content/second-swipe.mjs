@@ -37,8 +37,9 @@ const basinExchange = {
   fields: [['Location', 'Basin Exchange staff corridor'], ['Window', '08:14:15–08:14:30 IST']],
   media: {
     path: 'assets/mission-03/basin-exchange.mp4',
+    version: 'door-motion',
     label: 'Basin Exchange staff corridor camera',
-    transcript: 'At 08:14:22 IST the reader light turns green for one second. The corridor stays empty and the door stays closed.'
+    transcript: 'At 08:14:22 IST the reader light turns green for one second. The door cracks inward just after the light changes, then closes. Nobody passes through the doorway.'
   }
 };
 
@@ -58,7 +59,7 @@ export const secondSwipe = {
   },
   conclusions: [
     { id: 'entered', label: 'The technician entered Basin Exchange.' },
-    { id: 'unverified', label: 'The reader granted access, but the footage shows no entry.' },
+    { id: 'unverified', label: 'The door opened briefly, but the footage shows no one entering.' },
     { id: 'copied', label: 'Someone used a copied credential to enter.' }
   ],
   actions: [
@@ -70,14 +71,14 @@ export const secondSwipe = {
   support: ['log', 'route', 'north', 'basin'],
   supportGroups: [['log'], ['route'], ['north'], ['basin']],
   feedback: [
-    'You documented the timing discrepancy and the difference between an access grant and a physical entry.',
+    'You documented the timing discrepancy and showed that the door opened without anyone entering.',
     'Attach the access log to establish what each reader recorded.',
     'Attach the route map to establish the minimum travel time.',
     'Attach the North Quay footage to establish where the technician was.',
     'Attach the Basin Exchange footage to establish what happened at the door.'
   ],
   actionFeedback: {
-    confirm: 'An access grant alone cannot establish that someone entered.',
+    confirm: 'The footage shows the door opening, but nobody passes through.',
     review: 'Preserving the conflicting records gives Station Security a basis for further investigation.',
     discard: 'Keep the disputed entry available for comparison with the footage.'
   }

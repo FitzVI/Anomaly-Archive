@@ -1,6 +1,6 @@
 import {trainingCase} from './training-case.mjs?v=manifest-cue';
 import {replacementUnit} from './replacement-unit.mjs?v=mission-mail';
-import {secondSwipe} from './second-swipe.mjs?v=mission-03';
+import {secondSwipe} from './second-swipe.mjs?v=basin-door';
 const reviewResponse='Review the available records before drawing a definitive conclusion.';
 const fixtureEvaluation={
  evidenceLabels:{inconclusive:'Not sufficient to establish this conclusion',unsupported:'Not sufficient to establish this conclusion'},
